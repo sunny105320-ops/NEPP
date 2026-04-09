@@ -56,27 +56,19 @@ Page({
       console.log('✅ [会话列表] 解析到的会话数量:', sessions.length)
       console.log('✅ [会话列表] total:', res.result?.total)
 
-      // 🚨 关键修复：只有当云函数返回有效数据时才更新界面
-      // 如果云函数失败或返回空数组，保留现有的测试数据
-      if (sessions.length > 0) {
-        console.log('🔍 [会话列表] 会话数据:', sessions)
+      // 格式化时间显示
+      sessions.forEach(s => {
+        s.updateTimeText = this.formatTime(s.updateTime)
+      })
 
-        // 格式化时间显示
-        sessions.forEach(s => {
-          s.updateTimeText = this.formatTime(s.updateTime)
-        })
-
-        console.log('🔍 [会话列表] 准备更新界面数据...')
-        this.setData({ sessions })
-        console.log('🔍 [会话列表] 界面数据已更新')
-      } else {
-        console.log('⚠️ [会话列表] 云函数返回空数据，保留现有数据')
-      }
+      // ✅ 始终更新界面数据（包括空数组）
+      console.log('🔍 [会话列表] 准备更新界面数据...')
+      this.setData({ sessions })
+      console.log('✅ [会话列表] 界面数据已更新，会话数量:', sessions.length)
 
     } catch (err) {
       console.error('❌ [会话列表] 加载会话失败:', err)
       console.error('❌ [会话列表] 错误详情:', err.errMsg || err.message)
-      console.log('⚠️ [会话列表] 发生错误，保留现有数据')
       wx.showToast({ title: '加载失败', icon: 'none' })
     } finally {
       this.setData({ isLoading: false })
