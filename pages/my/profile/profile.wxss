@@ -1,0 +1,134 @@
+/* pages/my/profile/profile.wxss */
+.page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e0f7fa 0%, #ffffff 100%);
+  padding-top: 20rpx;
+}
+
+/* 个人信息列表 */
+.info-list {
+  background: #FFFFFF;
+  margin-bottom: 20rpx;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 120rpx;
+  padding: 0 32rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+  transition: background-color 0.2s;
+}
+
+.info.item:active {
+  background-color: #FAFAFA;
+}
+
+.info-item-last {
+  border-bottom: none;
+}
+
+.item-label {
+  font-size: 32rpx;
+  color: #2C3E50;
+  font-weight: 400;
+}
+
+.item-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+}
+
+/* 头像按钮 */
+.avatar-button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  flex: 1;
+}
+
+.avatar-button::after {
+  border: none;
+}
+
+.item-avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background-color: #F0F0F0;
+  margin-right: 16rpx;
+}
+
+/* 名字输入框 */
+.item-input {
+  flex: 1;
+  font-size: 30rpx;
+  color: #2C3E50;
+  text-align: right;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+}
+
+.item-input::placeholder {
+  color: #BDC3C7;
+}
+
+/* 箭头 */
+.item-arrow {
+  font-size: 40rpx;
+  color: #C0C0C0;
+  font-weight: 300;
+  transform: scaleX(0.6);
+  margin-left: 8rpx;
+}
+
+/* 手机号按钮 */
+.phone-button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  flex: 1;
+}
+
+.phone-button::after {
+  border: none;
+}
+
+.phone-placeholder {
+  font-size: 30rpx;
+  color: #5B7FB3;
+  text-align: right;
+}
+
+.phone-number {
+  font-size: 30rpx;
+  color: #2C3E50;
+  text-align: right;
+}
+
+/* 提示信息区 */
+.tips-section {
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.tips-text {
+  font-size: 24rpx;
+  color: #A0A0A0;
+  line-height: 1.5;
+}

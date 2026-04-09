@@ -1,0 +1,77 @@
+<!--pages/cards/cards.wxml-->
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="title">口袋卡片</text>
+  </view>
+
+  <!-- 学科切换 Tab 栏 -->
+  <view class="tabs-container">
+    <view class="tab-item {{currentCategory === 'politics' ? 'active' : ''}}"
+          bindtap="switchCategory" data-category="politics">
+      <text class="tab-icon">🏛️</text>
+      <text class="tab-text">政治</text>
+    </view>
+    <view class="tab-item {{currentCategory === 'english' ? 'active' : ''}}"
+          bindtap="switchCategory" data-category="english">
+      <text class="tab-icon">📚</text>
+      <text class="tab-text">英语</text>
+    </view>
+    <view class="tab-item {{currentCategory === 'math' ? 'active' : ''}}"
+          bindtap="switchCategory" data-category="math">
+      <text class="tab-icon">🔢</text>
+      <text class="tab-text">数学</text>
+    </view>
+  </view>
+
+  <!-- 进度提示 -->
+  <view class="progress-bar" wx:if="{{displayCards.length > 0}}">
+    <text class="progress-text">{{currentIndex + 1}} / {{displayCards.length}}</text>
+    <view class="progress-line">
+      <view class="progress-fill" style="width: {{(currentIndex + 1) / displayCards.length * 100}}%"></view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{displayCards.length === 0}}">
+    <view class="empty-icon">📝</view>
+    <text class="empty-title">该分类暂无卡片</text>
+    <text class="empty-desc">去添加一些知识点吧~</text>
+  </view>
+
+  <!-- 卡片区域 -->
+  <view class="card-container" wx:if="{{displayCards.length > 0 && currentCard}}">
+    <view class="card-wrapper {{isFlipped ? 'flipped' : ''}}" bindtap="onCardTap">
+      <!-- 卡片正面 - 问题 -->
+      <view class="card-face card-front {{currentCategory}}">
+        <view class="card-category">{{categoryNames[currentCategory]}}</view>
+        <view class="card-content {{currentCategory}}">
+          <text>{{currentCard.front}}</text>
+        </view>
+        <view class="card-hint" wx:if="{{!isFlipped}}">👆 点击翻转查看答案</view>
+      </view>
+
+      <!-- 卡片背面 - 答案 -->
+      <view class="card-face card-back {{currentCategory}}">
+        <view class="card-category">{{categoryNames[currentCategory]}}</view>
+        <view class="card-content {{currentCategory}}">
+          <text>{{currentCard.back}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮组 -->
+  <view class="buttons-wrapper {{showButtons ? 'show' : ''}}" wx:if="{{displayCards.length > 0}}">
+    <view class="buttons-container">
+      <button class="btn-review" bindtap="onNeedReview">
+        <text class="btn-icon">🔄</text>
+        <text class="btn-text">需复习</text>
+      </button>
+      <button class="btn-mastered" bindtap="onMastered">
+        <text class="btn-icon">✅</text>
+        <text class="btn-text">已掌握</text>
+      </button>
+    </view>
+  </view>
+</view>

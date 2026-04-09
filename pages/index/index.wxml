@@ -1,0 +1,28 @@
+<!--pages/index/index.wxml-->
+<view class="index-container">
+  <!-- 左上角日历图标入口 -->
+  <view class="calendar-icon-wrapper" hover-class="calendar-icon-hover" catchtap="onCalendarTap">
+    <image class="calendar-icon" src="/images/tabbar/rili.png" mode="aspectFit"></image>
+  </view>
+
+  <!-- 顶部问候语 -->
+  <view class="greeting-section">
+    <text class="greeting-text">{{ greeting }}</text>
+  </view>
+
+  <!-- 中央"放松"按钮 -->
+  <view class="center-section">
+    <view class="help-btn" hover-class="help-btn-pressed" catchtap="onBreatheTap">
+      <view class="help-btn-inner">
+        <text class="help-btn-text">放松</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 心灵鸡汤 -->
+  <view class="quote-section">
+    <view class="quote-card">
+      <text class="quote-text">{{ quote }}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,58 @@
+<!--pages/breathe-practice/breathe-practice.wxml-->
+<view class="practice-container">
+
+  <!-- 顶部状态栏 -->
+  <view class="status-bar">
+    <text class="mode-name">{{ modeInfo.name }}</text>
+    <text class="progress-text">{{ elapsedSeconds }}s / {{ totalSeconds }}s</text>
+  </view>
+
+  <!-- 呼吸圆圈区域 -->
+  <view class="breath-circle-area">
+
+    <!-- 外部固定圆圈 -->
+    <view class="circle-outer-fixed"></view>
+
+    <!-- 动态圆圈 -->
+    <view class="circle-dynamic" style="transform: scale({{ circleScale }}); transition: all {{ currentPhase === 'exhale' ? phaseConfig.exhale : phaseConfig.inhale }}s ease-in-out;">
+
+      <!-- 圆圈中心内容 -->
+      <view class="circle-center">
+        <!-- 倒计时数字 -->
+        <text class="countdown-number">{{ phaseCountdown }}</text>
+        <!-- 呼吸提示文字 -->
+        <text class="breath-text">{{ breathText }}</text>
+      </view>
+
+    </view>
+
+  </view>
+
+  <!-- 进度条 -->
+  <view class="progress-bar">
+    <view class="progress-fill" style="width: {{ progressPercent }}%;"></view>
+  </view>
+
+  <!-- 完成提示 -->
+  <view wx:if="{{ isCompleted }}" class="completed-message">
+    <text class="completed-icon">✨</text>
+    <text class="completed-text">训练完成！</text>
+    <text class="completed-hint">已完成 {{ completedCycles }} 个呼吸周期</text>
+  </view>
+
+  <!-- 控制按钮 -->
+  <view wx:else class="control-buttons">
+
+    <!-- 暂停/继续按钮 -->
+    <button class="control-btn pause-btn" bindtap="onTogglePause">
+      {{ isPaused ? '▶ 继续' : '⏸ 暂停' }}
+    </button>
+
+    <!-- 结束按钮 -->
+    <button class="control-btn end-btn" bindtap="onEndTraining">
+      ✕ 结束
+    </button>
+
+  </view>
+
+</view>

@@ -1,0 +1,115 @@
+/* pages/index/index.wxss */
+.index-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #FFF9F0 0%, #E8F4F8 100%);
+  display: flex;
+  flex-direction: column;
+  padding: 80rpx 40rpx 80rpx;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* 左上角日历图标 */
+.calendar-icon-wrapper {
+  position: absolute;
+  top: 40rpx;
+  left: 40rpx;
+  width: 64rpx;
+  height: 64rpx;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 16rpx rgba(139, 126, 116, 0.1);
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.calendar-icon-hover {
+  transform: scale(1.1);
+  box-shadow: 0 6rpx 20rpx rgba(139, 126, 116, 0.2);
+}
+
+.calendar-icon {
+  font-size: 32rpx;
+}
+
+/* 顶部问候语区域 */
+.greeting-section {
+  text-align: center;
+  padding-top: 80rpx;
+}
+
+.greeting-text {
+  font-size: 32rpx;
+  color: #8B7E74;
+  font-weight: 400;
+  letter-spacing: 2rpx;
+}
+
+/* 中央区域 */
+.center-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0.6;
+}
+
+/* "放松"按钮 */
+.help-btn {
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F5C6CB 0%, #E8A0A8 100%);
+  box-shadow: 0 12rpx 40rpx rgba(232, 160, 168, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.help-btn-inner {
+  width: 240rpx;
+  height: 240rpx;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.help-btn-text {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #E8A0A8;
+}
+
+/* 按钮按压效果 */
+.help-btn-pressed {
+  transform: scale(0.92);
+  box-shadow: 0 10rpx 30rpx rgba(232, 160, 168, 0.3);
+}
+
+/* 每日心灵鸡汤区域 */
+.quote-section {
+  display: flex;
+  justify-content: center;
+  padding: 20rpx 0;
+  margin-top: -10rpx;
+}
+
+.quote-card {
+  width: 70%;
+  background: transparent;
+  padding: 50rpx 0;
+}
+
+.quote-text {
+  font-size: 26rpx;
+  color: #555555;
+  line-height: 2.0;
+  text-align: center;
+  font-weight: 400;
+  letter-spacing: 5px;
+}

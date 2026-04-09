@@ -1,0 +1,236 @@
+/* pages/chat/chat.wxss */
+page {
+  /* 全局铺满屏幕，解决小程序默认边距问题 */
+  height: 100%;
+  background-color: #F4F6F9;
+}
+
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #F4F6F9;
+  box-sizing: border-box;
+}
+
+/* 顶部标题栏 */
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  background-color: #fff;
+  border-bottom: 1rpx solid #E8E8E8;
+  flex-shrink: 0;
+}
+
+.header-left {
+  width: 60rpx;
+  display: flex;
+  align-items: center;
+}
+
+.back-icon {
+  font-size: 36rpx;
+  color: #7B9ECE;
+}
+
+.header-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333333;
+  flex: 1;
+  text-align: center;
+}
+
+.header-subtitle {
+  font-size: 26rpx;
+  color: #7B9ECE;
+  width: 80rpx;
+  text-align: right;
+}
+
+/* 消息列表区域 */
+.chat-messages {
+  flex: 1;
+  padding: 24rpx 32rpx;
+  /* 允许滚动，核心！ */
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+/* 消息项 */
+.message-item {
+  display: flex;
+  max-width: 80%;
+}
+
+/* 用户消息 - 右对齐 */
+.message-user {
+  align-self: flex-end;
+  justify-content: flex-end;
+}
+
+/* AI 消息 - 左对齐 */
+.message-ai {
+  align-self: flex-start;
+  justify-content: flex-start;
+}
+
+/* 消息内容气泡 */
+.message-content {
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+}
+
+/* 用户消息气泡 - 柔和绿色渐变 */
+.message-user .message-content {
+  background: linear-gradient(135deg, #95CFA8 0%, #7BB99E 100%);
+  /* 右侧气泡圆角微调更自然 */
+  border-top-right-radius: 4rpx;
+}
+
+/* AI 消息气泡 - 白色 */
+.message-ai .message-content {
+  background-color: #FFFFFF;
+  /* 左侧气泡圆角微调更自然 */
+  border-top-left-radius: 4rpx;
+}
+
+.message-text {
+  font-size: 28rpx;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.message-ai .message-text {
+  color: #333333;
+}
+
+.message-user .message-text {
+  color: #FFFFFF;
+}
+
+/* 加载中状态 */
+.message-content.loading {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  min-width: 120rpx;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #8B9DB0;
+}
+
+.loading-dots {
+  font-size: 28rpx;
+  color: #8B9DB0;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* 底部输入区域 */
+.chat-input-area {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16rpx 32rpx;
+  padding-bottom: calc(env(safe-area-inset-bottom, 16rpx) + 16rpx);
+  background-color: #FFFFFF;
+  border-top: 1rpx solid #E8E8E8;
+  z-index: 100;
+
+  /* 平滑过渡效果 */
+  transition: bottom 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: flex-end;
+  gap: 12rpx;
+}
+
+/* 多行输入框 */
+.chat-input {
+  flex: 1 !important;
+  flex-shrink: 1 !important;
+  flex-grow: 1 !important;
+  min-height: 72rpx;
+  max-height: 200rpx;
+  padding: 16rpx 24rpx;
+  background-color: #F5F5F5;
+  border-radius: 36rpx;
+  font-size: 28rpx;
+  line-height: 40rpx;
+  color: #333333;
+  box-sizing: border-box;
+  /* 去掉输入框默认样式 */
+  border: none;
+  outline: none;
+}
+
+.chat-input::placeholder {
+  color: #BBBBBB;
+}
+
+.send-btn {
+  /* 强制重置尺寸 */
+  width: 120rpx !important;
+  min-width: 0 !important;
+  height: 64rpx !important;
+  min-height: 0 !important;
+  max-height: 64rpx !important;
+  line-height: 64rpx !important;
+  padding: 0 !important;
+  margin: 0 !important;
+
+  /* 重置可能的按钮默认样式 */
+  border: none !important;
+  outline: none !important;
+
+  /* 其他样式 */
+  background-color: #E0E0E0;
+  color: #FFFFFF;
+  font-size: 24rpx;
+  border-radius: 32rpx;
+  transition: all 0.3s ease;
+  flex: none !important;
+  flex-shrink: 0 !important;
+  flex-grow: 0 !important;
+  align-self: flex-end !important;
+  text-align: center;
+  box-sizing: border-box;
+
+  /* 移除可能的默认样式 */
+  appearance: none !important;
+  -webkit-appearance: none !important;
+}
+
+/* 移除 button::after 伪元素 */
+.send-btn::after {
+  border: none !important;
+}
+
+.send-btn.active {
+  background: linear-gradient(135deg, #95CFA8 0%, #7BB99E 100%);
+  box-shadow: 0 4rpx 12rpx rgba(123, 185, 158, 0.3);
+}
+
+.send-btn[disabled] {
+  opacity: 0.6;
+}

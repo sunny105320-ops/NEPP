@@ -1,0 +1,376 @@
+<!--pages/island/detail/detail.wxml-->
+<view class="page">
+  <!-- 加载状态 -->
+  <view wx:if="{{!post}}" class="loading-container">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 主内容滚动区 -->
+  <scroll-view wx:else class="content-area" scroll-y enhanced show-scrollbar="{{false}}">
+
+    <!-- 帖子详情卡片 -->
+    <view class="post-card">
+      <!-- 作者信息区域 -->
+      <view class="author-section">
+        <image
+          class="author-avatar"
+          src="{{post.authorAvatar || '/images/icons/avatar.png'}}"
+          mode="aspectFill"
+        />
+        <text class="author-nickname">{{post.authorNickname || post.nickName || '心屿岛民'}}</text>
+      </view>
+
+      <view class="post-header">
+        <view class="category-tag category-{{categoryClass}}">
+          {{post.category}}
+        </view>
+        <text class="post-time">{{post.createdAt}}</text>
+      </view>
+
+      <view class="post-content">
+        <text class="post-text">{{post.content}}</text>
+      </view>
+
+      <!-- 帖子图片展示 -->
+      <view wx:if="{{post.images && post.images.length > 0}}" class="post-images">
+        <view class="post-images-grid">
+          <image
+            wx:for="{{post.images}}"
+            wx:key="*this"
+            class="post-image-item"
+            src="{{item}}"
+            mode="aspectFill"
+            bindtap="previewPostImage"
+            data-url="{{item}}"
+            data-urls="{{post.images}}"
+          />
+        </view>
+      </view>
+
+      <view class="post-footer">
+        <!-- 左侧操作按钮 -->
+        <view class="footer-left">
+          <view class="action-btn" bindtap="onToggleFavorite">
+            <text class="action-icon">{{post.isFavorited ? '⭐' : '☆'}}</text>
+          </view>
+          <button class="action-btn share-btn" open-type="share">
+            <text class="action-icon">↗</text>
+          </button>
+          <view class="action-btn report-btn" bindtap="onReportPost">
+            <text class="action-icon">⚠</text>
+          </view>
+          <view wx:if="{{post.isCreator}}" class="action-btn delete-btn" catchtap="onDeletePost">
+            <text class="action-icon">🗑</text>
+          </view>
+        </view>
+
+        <!-- 右侧统计按钮 -->
+        <view class="footer-right">
+          <view class="reply-count-hint" bindtap="scrollToComments">
+            <text class="reply-icon">💬</text>
+            <text class="reply-count">{{repliesCount}}</text>
+          </view>
+          <view class="hug-btn {{post.isHugged ? 'hugged-active' : ''}}" catchtap="onHug">
+            <text class="hug-icon">{{post.isHugged ? '❤' : '🤍'}}</text>
+            <text class="hug-count">{{hugsCount}}</text>
+          </view>
+          <view class="fav-count-hint">
+            <text class="fav-icon">⭐</text>
+            <text class="fav-count">{{favCount}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 已移除旧的 post-actions 结构，已合并到 post-footer 中 -->
+    </view>
+
+    <!-- 回应列表区域 -->
+    <view class="comments-section">
+      <view class="section-title">
+        <text class="title-text">温暖回应</text>
+        <text class="title-count">({{comments.length}})</text>
+      </view>
+
+      <!-- 空状态 -->
+      <view wx:if="{{comments.length === 0}}" class="empty-comments">
+        <text class="empty-icon">💬</text>
+        <text class="empty-text">还没有回应，来做第一个温暖的人吧~</text>
+      </view>
+
+      <!-- 评论楼层列表 -->
+      <view wx:else class="comments-list">
+        <view wx:for="{{comments}}" wx:key="rootComment._id" class="comment-floor">
+          <!-- 楼层主评论 -->
+          <view class="comment-item parent">
+            <view class="comment-header">
+              <view class="author-info">
+                <image
+                  wx:if="{{item.rootComment.authorInfo && item.rootComment.authorInfo.avatarUrl}}"
+                  class="author-avatar-img"
+                  src="{{item.rootComment.authorInfo.avatarUrl}}"
+                  mode="aspectFill"
+                />
+                <view wx:else class="author-avatar-text">
+                  {{item.rootComment.authorInfo.avatarFirstChar || '匿'}}
+                </view>
+                <text class="author-name">{{item.rootComment.authorInfo.nickname || '匿名岛友'}}</text>
+              </view>
+              <text class="comment-time">{{item.rootComment.createdAt}}</text>
+            </view>
+
+            <view class="comment-content">
+              <text class="comment-text">{{item.rootComment.content}}</text>
+            </view>
+
+            <!-- 楼层主图片 -->
+            <view wx:if="{{item.rootComment.images && item.rootComment.images.length > 0}}" class="comment-images">
+              <view
+                wx:for="{{item.rootComment.images}}"
+                wx:for-item="imageUrl"
+                wx:key="*this"
+                class="comment-image-item"
+                bindtap="previewImage"
+                data-url="{{imageUrl}}"
+                data-urls="{{item.rootComment.images}}"
+              >
+                <image class="comment-image" src="{{imageUrl}}" mode="aspectFill" />
+              </view>
+            </view>
+
+            <!-- 楼层主操作栏 -->
+            <view class="comment-actions">
+              <view
+                class="like-btn {{item.rootComment.liked ? 'liked' : ''}}"
+                bindtap="onCommentLike"
+                data-id="{{item.rootComment._id}}"
+              >
+                <text class="like-icon">{{item.rootComment.liked ? '❤' : '🤍'}}</text>
+                <text class="like-count">{{item.rootComment.likesCount || 0}}</text>
+              </view>
+              <view
+                class="reply-btn"
+                bindtap="onReplyComment"
+                data-id="{{item.rootComment._id}}"
+                data-nickname="{{item.rootComment.authorInfo.nickname}}"
+              >
+                回复
+              </view>
+              <view
+                wx:if="{{item.rootComment.isAuthor}}"
+                class="delete-btn"
+                bindtap="onDeleteComment"
+                data-id="{{item.rootComment._id}}"
+              >
+                删除
+              </view>
+            </view>
+          </view>
+
+          <!-- 该楼层下的所有回复（扁平化显示） -->
+          <view wx:if="{{item.replies && item.replies.length > 1}}" class="child-comments">
+            <view
+              wx:for="{{item.replies}}"
+              wx:for-item="reply"
+              wx:key="_id"
+              wx:for-index="replyIndex"
+              class="comment-item child"
+              wx:if="{{replyIndex > 0 && (item.isExpanded || replyIndex <= 2)}}"
+            >
+              <!-- 子评论内容 -->
+              <view class="comment-header">
+                <view class="author-info">
+                  <image
+                    wx:if="{{reply.authorInfo && reply.authorInfo.avatarUrl}}"
+                    class="author-avatar-img small"
+                    src="{{reply.authorInfo.avatarUrl}}"
+                    mode="aspectFill"
+                  />
+                  <view wx:else class="author-avatar-text small">
+                    {{reply.authorInfo.avatarFirstChar || '匿'}}
+                  </view>
+                  <text class="author-name">{{reply.authorInfo.nickname || '匿名岛友'}}</text>
+                  <!-- 回复 @显示 -->
+                  <text wx:if="{{reply.replyToInfo}}" class="reply-to-text">
+                    回复 @{{reply.replyToInfo.nickname || '岛友'}}
+                  </text>
+                </view>
+                <text class="comment-time">{{reply.createdAt}}</text>
+              </view>
+              <view class="comment-content">
+                <text class="comment-text">{{reply.content}}</text>
+              </view>
+              <!-- 子评论图片 -->
+              <view wx:if="{{reply.images && reply.images.length > 0}}" class="comment-images">
+                <view
+                  wx:for="{{reply.images}}"
+                  wx:for-item="imageUrl"
+                  wx:key="*this"
+                  class="comment-image-item"
+                  bindtap="previewImage"
+                  data-url="{{imageUrl}}"
+                  data-urls="{{reply.images}}"
+                >
+                  <image class="comment-image" src="{{imageUrl}}" mode="aspectFill" />
+                </view>
+              </view>
+              <!-- 子评论操作 -->
+              <view class="comment-actions">
+                <view
+                  class="like-btn {{reply.liked ? 'liked' : ''}}"
+                  bindtap="onCommentLike"
+                  data-id="{{reply._id}}"
+                >
+                  <text class="like-icon">{{reply.liked ? '❤' : '🤍'}}</text>
+                  <text class="like-count">{{reply.likesCount || 0}}</text>
+                </view>
+                <view
+                  class="reply-btn"
+                  bindtap="onReplyComment"
+                  data-id="{{reply._id}}"
+                  data-nickname="{{reply.authorInfo.nickname}}"
+                >
+                  回复
+                </view>
+                <view
+                  wx:if="{{reply.isAuthor}}"
+                  class="delete-btn"
+                  bindtap="onDeleteComment"
+                  data-id="{{reply._id}}"
+                >
+                  删除
+                </view>
+              </view>
+            </view>
+
+            <!-- 展开/收起按钮（超过2条回复时显示） -->
+            <view
+              wx:if="{{item.replies.length > 3}}"
+              class="expand-btn"
+              bindtap="toggleExpand"
+              data-id="{{item.rootComment._id}}"
+            >
+              <text class="expand-text">
+                {{item.isExpanded ? '收起回复' : '查看全部 ' + item.replies.length + ' 条回复'}}
+              </text>
+              <text class="expand-icon">{{item.isExpanded ? '▲' : '▼'}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-spacer"></view>
+  </scroll-view>
+
+  <!-- 漂浮爱心动画容器 -->
+  <view class="hearts-container">
+    <view
+      wx:for="{{floatingHearts}}"
+      wx:key="id"
+      class="floating-heart"
+      style="left: {{item.startX}}rpx; animation-duration: {{item.duration}}ms; --end-x: {{item.endX}}rpx; --scale: {{item.scale}};"
+      bindanimationend="onHeartAnimationEnd"
+      data-id="{{item.id}}"
+    >
+      {{item.text}}
+    </view>
+  </view>
+
+  <!-- 常驻底栏 -->
+  <view wx:if="{{post}}" class="bottom-bar">
+    <!-- 伪输入框 -->
+    <view class="fake-input" bindtap="openReplyBox">
+      <text class="fake-input-placeholder">写下温暖回应...</text>
+      <text class="fake-input-icon">✎</text>
+    </view>
+
+    <!-- 抱抱按钮 -->
+    <view
+      class="hug-btn {{hugAnimating ? 'animating' : ''}} {{post.isHugged ? 'hugged-active' : ''}}"
+      bindtap="onHug"
+      hover-class="hug-btn-hover"
+    >
+      <text class="hug-icon">{{post.isHugged ? '❤' : '🤍'}}</text>
+      <text class="hug-label">{{post.isHugged ? '已赞' : '抱抱'}}</text>
+      <text class="hug-count">{{post.hugsCount || 0}}</text>
+    </view>
+  </view>
+
+  <!-- 回复面板遮罩 -->
+  <view
+    wx:if="{{isReplying}}"
+    class="reply-mask {{isReplying ? 'show' : ''}}"
+    bindtap="closeReplyBox"
+  >
+
+    <!-- 回复面板 -->
+    <view
+      class="reply-panel {{isReplying ? 'show' : ''}}"
+      catchtap="stopPropagation"
+    >
+      <!-- 面板头部 -->
+      <view class="reply-panel-header">
+        <text class="reply-panel-title">
+          {{replyingTo ? '回复 @' + replyingTo.nickname : '温暖回应'}}
+        </text>
+        <view class="reply-panel-close" bindtap="closeReplyBox">
+          <text class="close-icon">✕</text>
+        </view>
+      </view>
+
+      <!-- 输入区域 -->
+      <view class="reply-input-area">
+        <textarea
+          class="reply-textarea"
+          value="{{replyText}}"
+          bindinput="onReplyInput"
+          placeholder="分享你的想法，给对方一些鼓励..."
+          placeholder-class="reply-placeholder"
+          maxlength="500"
+          auto-height
+          cursor-spacing="100"
+          fixed
+          show-confirm-bar="{{false}}"
+        />
+        <text class="char-count">{{replyText.length}}/500</text>
+      </view>
+
+      <!-- 图片选择区域 -->
+      <view class="reply-images-area">
+        <view class="images-grid">
+          <!-- 已选图片缩略图 -->
+          <view
+            wx:for="{{tempImages}}"
+            wx:key="*this"
+            class="image-thumb-item"
+          >
+            <image class="image-thumb" src="{{item}}" mode="aspectFill" />
+            <view class="image-delete" bindtap="deleteImage" data-index="{{index}}">
+              <text class="delete-icon">✕</text>
+            </view>
+          </view>
+
+          <!-- 上传按钮 -->
+          <view
+            wx:if="{{tempImages.length < 3}}"
+            class="image-upload-btn"
+            bindtap="chooseImage"
+          >
+            <text class="upload-icon">+</text>
+            <text class="upload-text">添加图片</text>
+          </view>
+        </view>
+        <text class="image-hint">最多可添加3张图片</text>
+      </view>
+
+      <!-- 发送按钮 -->
+      <view
+        class="reply-send-btn {{replyText.trim() || tempImages.length > 0 ? 'active' : ''}}"
+        bindtap="submitReply"
+      >
+        <text class="send-text">发送温暖</text>
+        <text class="send-arrow">→</text>
+      </view>
+    </view>
+  </view>
+</view>

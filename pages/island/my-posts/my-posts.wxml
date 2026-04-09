@@ -1,0 +1,85 @@
+<!--pages/island/my-posts/my-posts.wxml-->
+<view class="page">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">我的帖子</text>
+  </view>
+
+  <!-- 帖子列表 -->
+  <scroll-view class="post-list" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="post-list-inner">
+      <!-- 加载状态 -->
+      <view wx:if="{{loading}}" class="loading-state">
+        <text class="loading-text">正在拉取数据...</text>
+      </view>
+
+      <!-- 空状态 -->
+      <view wx:if="{{posts.length === 0 && !loading}}" class="empty-state">
+        <text class="empty-icon">📝</text>
+        <text class="empty-text">还没有发布过帖子</text>
+        <text class="empty-hint">去互助岛发布第一条帖子吧~</text>
+      </view>
+
+      <!-- 帖子卡片 -->
+      <view
+        wx:if="{{posts.length > 0 && !loading}}"
+        wx:for="{{posts}}"
+        wx:key="_id"
+        class="post-card {{item.isFolded && !item.expanded ? 'folded' : ''}}"
+        bindtap="onPostTap"
+        data-id="{{item._id}}"
+      >
+        <view wx:if="{{item.isFolded && !item.expanded}}" class="folded-content">
+          <text class="folded-hint">这是一篇上岸/高分分享，如果你当前容易焦虑，建议跳过。点击展开</text>
+        </view>
+
+        <view wx:else class="post-content">
+          <!-- 作者信息区域 -->
+          <view class="author-section">
+            <image
+              class="author-avatar"
+              src="{{item.authorAvatar || '/images/icons/avatar.png'}}"
+              mode="aspectFill"
+            />
+            <text class="author-nickname">{{item.authorNickname || '心屿岛民'}}</text>
+          </view>
+
+          <view class="post-header">
+            <view class="category-tag {{item.categoryClass}}">
+              {{item.category}}
+            </view>
+            <text class="post-time">{{item.createdAt}}</text>
+          </view>
+
+          <view class="post-text">
+            {{item.content}}
+          </view>
+
+          <view class="post-footer">
+            <view class="footer-right">
+              <view class="reply-count-hint" bindtap="onPostTap" data-id="{{item._id}}">
+                <text class="reply-icon">💬</text>
+                <text class="reply-count">{{item.repliesCount || 0}}</text>
+              </view>
+              <view class="hug-btn {{item.isHugged ? 'hugged-active' : ''}}" catchtap="onHug" data-id="{{item._id}}">
+                <text class="hug-icon">{{item.isHugged ? '❤' : '🤍'}}</text>
+                <text class="hug-count">{{item.hugsCount || 0}}</text>
+              </view>
+              <view class="fav-btn {{item.isFavorited ? 'faved-active' : ''}}" catchtap="onToggleFavorite" data-id="{{item._id}}">
+                <text class="fav-icon">{{item.isFavorited ? '⭐' : '☆'}}</text>
+                <text class="fav-count">{{item.favCount || 0}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-spacer"></view>
+  </scroll-view>
+
+  <!-- 悬浮按钮 -->
+  <view class="fab-btn" bindtap="onPublish">
+    <text class="fab-icon">+</text>
+  </view>
+</view>

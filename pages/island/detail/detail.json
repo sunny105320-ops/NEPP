@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "帖子详情",
+  "usingComponents": {},
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "onReachBottomDistance": 50,
+  "disableScroll": false
+}

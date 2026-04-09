@@ -1,0 +1,91 @@
+<view class="page">
+  <!-- 顶部分类区 -->
+  <view class="category-tabs">
+    <view
+      class="tab-item {{currentTab === 'all' || currentTab === 'interaction' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="all"
+    >
+      <view class="tab-icon-wrapper">
+        <text class="tab-icon">❤</text>
+        <view wx:if="{{unreadInteraction > 0}}" class="tab-badge">
+          <text class="badge-text">{{unreadInteraction > 99 ? '99+' : unreadInteraction}}</text>
+        </view>
+      </view>
+      <text class="tab-label">互动消息</text>
+    </view>
+
+    <view
+      class="tab-item {{currentTab === 'comment' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="comment"
+    >
+      <view class="tab-icon-wrapper">
+        <text class="tab-icon">💬</text>
+        <view wx:if="{{unreadComment > 0}}" class="tab-badge">
+          <text class="badge-text">{{unreadComment > 99 ? '99+' : unreadComment}}</text>
+        </view>
+      </view>
+      <text class="tab-label">评论回复</text>
+    </view>
+  </view>
+
+  <scroll-view class="notification-list" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="list-inner">
+      <!-- 加载状态 -->
+      <view wx:if="{{loading}}" class="loading-state">
+        <text class="loading-text">加载中...</text>
+      </view>
+
+      <!-- 空状态 -->
+      <view wx:if="{{displayNotifications.length === 0 && !loading}}" class="empty-state">
+        <text class="empty-icon">{{currentTab === 'comment' ? '💬' : '🔔'}}</text>
+        <text class="empty-text">
+          {{currentTab === 'comment' ? '还没有收到评论' : '还没有收到互动消息'}}
+        </text>
+        <text class="empty-hint">快去互助岛和大家互动吧~</text>
+      </view>
+
+      <!-- 通知列表 -->
+      <view
+        wx:for="{{displayNotifications}}"
+        wx:key="_id"
+        class="notification-item {{item.isRead ? 'read' : 'unread'}}"
+        bindtap="onNotificationTap"
+        data-target-id="{{item.targetId}}"
+      >
+        <!-- 左侧：发送者头像 -->
+        <image
+          class="sender-avatar"
+          src="{{item.senderAvatar || '/images/icons/avatar.png'}}"
+          mode="aspectFill"
+        />
+
+        <!-- 中间：消息内容 -->
+        <view class="message-content">
+          <view class="message-header">
+            <text class="sender-nickname">{{item.senderNickname}}</text>
+            <text class="action-text">{{item.actionText}}</text>
+          </view>
+
+          <!-- 评论内容预览（评论类型用浅灰背景框突出显示） -->
+          <view wx:if="{{item.type === 'comment' && item.content}}" class="comment-box">
+            <text class="comment-text">{{item.content}}</text>
+          </view>
+
+          <text class="relative-time">{{item.relativeTime}}</text>
+        </view>
+
+        <!-- 右侧：原帖缩略图 -->
+        <view class="post-thumbnail">
+          <text class="thumbnail-text">{{item.postSnippet || '原帖'}}</text>
+        </view>
+
+        <!-- 右侧箭头 -->
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <view class="bottom-spacer"></view>
+  </scroll-view>
+</view>

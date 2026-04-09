@@ -1,0 +1,9 @@
+{
+  "name": "deletePost",
+  "version": "1.0.0",
+  "description": "删除帖子云函数（带权限校验）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

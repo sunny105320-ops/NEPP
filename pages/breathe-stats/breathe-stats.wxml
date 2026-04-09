@@ -1,0 +1,63 @@
+<!--pages/breathe-stats/breathe-stats.wxml-->
+<view class="stats-container">
+  <!-- 标题 -->
+  <view class="header-section">
+    <text class="page-title">训练统计</text>
+    <text class="page-subtitle">看看你的呼吸训练成果</text>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-cards">
+
+    <!-- 总训练次数 -->
+    <view class="stat-card">
+      <text class="stat-number">{{ totalSessions }}</text>
+      <text class="stat-label">总训练次数</text>
+    </view>
+
+    <!-- 今日训练时长 -->
+    <view class="stat-card">
+      <text class="stat-number">{{ todayMinutes }}</text>
+      <text class="stat-label">今日训练（分钟）</text>
+    </view>
+
+    <!-- 今日训练次数 -->
+    <view class="stat-card">
+      <text class="stat-number">{{ todaySessions }}</text>
+      <text class="stat-label">今日训练次数</text>
+    </view>
+
+  </view>
+
+  <!-- 最近记录 -->
+  <view class="records-section">
+    <view class="section-header">
+      <text class="section-title">最近记录</text>
+      <text class="clear-btn" bindtap="onClearRecords">清空记录</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{ recentRecords.length === 0 }}" class="empty-state">
+      <text class="empty-icon">📊</text>
+      <text class="empty-text">还没有训练记录</text>
+      <text class="empty-hint">开始第一次呼吸训练吧</text>
+    </view>
+
+    <!-- 记录列表 -->
+    <view wx:else class="records-list">
+
+      <view class="record-item" wx:for="{{ recentRecords }}" wx:key="id">
+        <view class="record-header">
+          <text class="record-mode">{{ modeNames[item.mode] }}</text>
+          <text class="record-time">{{ item.durationMinutes }}分钟 · {{ item.pacePerMinute }}次/分</text>
+        </view>
+        <view class="record-footer">
+          <text class="record-date">{{ item.createdAt }}</text>
+          <text wx:if="{{ item.completed }}" class="record-status completed">已完成</text>
+          <text wx:else class="record-status incomplete">未完成</text>
+        </view>
+      </view>
+
+    </view>
+  </view>
+</view>

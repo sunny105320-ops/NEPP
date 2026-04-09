@@ -1,0 +1,168 @@
+<!--pages/study/study.wxml-->
+<view class="study-container">
+  <!-- 顶部标题 -->
+  <view class="study-header">
+    <text class="study-title">拾贝</text>
+    <text class="study-subtitle">工具箱 & 待办清单</text>
+  </view>
+
+  <!-- 工具箱区域 -->
+  <view class="toolbox-section">
+    <view class="toolbox-card" bindtap="onCardsTap">
+      <view class="card-icon">📚</view>
+      <view class="card-title">口袋卡片</view>
+      <view class="card-desc">间隔重复记忆</view>
+      <view class="card-arrow">→</view>
+    </view>
+
+    <view class="toolbox-card" bindtap="onTimerTap">
+      <view class="card-icon">⏱️</view>
+      <view class="card-title">专注空间</view>
+      <view class="card-desc">无压力计时器</view>
+      <view class="card-arrow">→</view>
+    </view>
+  </view>
+
+  <!-- 待办清单区域 -->
+  <view class="todo-section">
+    <view class="todo-header">
+      <text class="todo-title">今日待办</text>
+      <view class="todo-add-btn" bindtap="onAddTodo">
+        <text class="add-icon">+</text>
+      </view>
+    </view>
+
+    <!-- 待办列表 -->
+    <view class="todo-list">
+      <!-- 空状态 -->
+      <view class="todo-empty" wx:if="{{todoList.length === 0}}">
+        <text class="empty-icon">🎯</text>
+        <text class="empty-text">今天还没有待办任务</text>
+        <text class="empty-hint">点击右上角 + 添加任务</text>
+      </view>
+
+      <!-- 任务列表 -->
+      <view
+        class="todo-item {{item.completed ? 'completed' : ''}}"
+        wx:for="{{todoList}}"
+        wx:key="_id"
+      >
+        <!-- 复选框 -->
+        <view
+          class="todo-checkbox {{item.completed ? 'checked' : ''}}"
+          bindtap="onToggleTodo"
+          data-id="{{item._id}}"
+        >
+          <text class="checkbox-icon" wx:if="{{item.completed}}">✓</text>
+        </view>
+
+        <!-- 任务内容 -->
+        <view class="todo-content" bindtap="onEditTodo" data-id="{{item._id}}">
+          <text class="todo-text">{{item.title}}</text>
+          <view class="todo-meta">
+            <text class="todo-date">{{item.dueDate}}</text>
+            <view class="urgency-tag urgency-{{item.urgency}}">
+              {{item.urgency === 'high' ? '高' : item.urgency === 'medium' ? '中' : '低'}}
+            </view>
+          </view>
+        </view>
+
+        <!-- 删除按钮 -->
+        <view
+          class="todo-delete"
+          bindtap="onDeleteTodo"
+          data-id="{{item._id}}"
+        >
+          <text class="delete-icon">🗑️</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部间距 -->
+  <view class="bottom-spacer"></view>
+</view>
+
+<!-- 添加/编辑任务弹窗 -->
+<view class="modal-mask {{showModal ? 'show' : ''}}" bindtap="onCloseModal">
+  <view class="modal-container" catchtap="onStopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">{{isEditMode ? '编辑任务' : '添加新任务'}}</text>
+      <view class="modal-close" bindtap="onCloseModal">✕</view>
+    </view>
+
+    <view class="modal-body">
+      <!-- 任务名称 -->
+      <view class="form-group">
+        <text class="form-label">任务名称</text>
+        <input
+          class="form-input"
+          placeholder="输入任务名称"
+          value="{{newTodo.title}}"
+          bindinput="onTitleInput"
+          maxlength="50"
+        />
+      </view>
+
+      <!-- 截止日期 -->
+      <view class="form-group">
+        <text class="form-label">截止日期</text>
+        <picker
+          mode="date"
+          value="{{newTodo.dueDate}}"
+          start="{{today}}"
+          bindchange="onDateChange"
+        >
+          <view class="form-picker">
+            <text class="picker-text {{newTodo.dueDate ? '' : 'placeholder'}}">
+              {{newTodo.dueDate || '选择日期'}}
+            </text>
+            <text class="picker-arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 紧急程度 -->
+      <view class="form-group">
+        <text class="form-label">紧急程度</text>
+        <view class="urgency-options">
+          <view
+            class="urgency-option {{newTodo.urgency === 'high' ? 'active' : ''}}"
+            bindtap="onUrgencyChange"
+            data-urgency="high"
+          >
+            <text class="urgency-dot high"></text>
+            <text class="urgency-text">高</text>
+          </view>
+          <view
+            class="urgency-option {{newTodo.urgency === 'medium' ? 'active' : ''}}"
+            bindtap="onUrgencyChange"
+            data-urgency="medium"
+          >
+            <text class="urgency-dot medium"></text>
+            <text class="urgency-text">中</text>
+          </view>
+          <view
+            class="urgency-option {{newTodo.urgency === 'low' ? 'active' : ''}}"
+            bindtap="onUrgencyChange"
+            data-urgency="low"
+          >
+            <text class="urgency-dot low"></text>
+            <text class="urgency-text">低</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="modal-footer">
+      <button class="btn btn-cancel" bindtap="onCloseModal">取消</button>
+      <button
+        class="btn btn-confirm"
+        bindtap="onConfirmSave"
+        disabled="{{!newTodo.title}}"
+      >
+        {{isEditMode ? '保存' : '添加'}}
+      </button>
+    </view>
+  </view>
+</view>

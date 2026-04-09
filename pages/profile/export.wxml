@@ -1,0 +1,26 @@
+<!--pages/profile/export.wxml-->
+<view class="export-container">
+
+  <!-- 中央图标区域 -->
+  <view class="icon-area">
+    <view class="box-icon">
+      <view class="box-top"></view>
+      <view class="box-body"></view>
+    </view>
+  </view>
+
+  <!-- 说明文案 -->
+  <view class="desc-text">
+    心屿承诺不窥探您的隐私。您的所有情绪记录、日历足迹都存储在本地。您随时可以将它们打包带走。
+  </view>
+
+  <!-- 导出按钮 -->
+  <button
+    class="export-btn"
+    bindtap="exportData"
+    disabled="{{ isExporting }}"
+  >
+    {{ isExporting ? '导出中...' : '一键导出我的数据' }}
+  </button>
+
+</view>

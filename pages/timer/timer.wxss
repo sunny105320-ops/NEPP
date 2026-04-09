@@ -1,0 +1,604 @@
+/* pages/timer/timer.wxss */
+
+/* 页面容器 - 宁静的背景 */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #E8F5E9 0%, #C8E6C9 50%, #A5D6A7 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 40rpx;
+  box-sizing: border-box;
+}
+
+/* 顶部标题 */
+.header {
+  margin-bottom: 40rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: #2E7D32;
+  letter-spacing: 4rpx;
+  opacity: 0.8;
+}
+
+/* 专注项目管理区域 */
+.project-section {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+  width: 100%;
+  max-width: 600rpx;
+}
+
+.project-selector {
+  flex: 1;
+  height: 72rpx;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 36rpx;
+  padding: 0 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 2rpx solid rgba(46, 125, 50, 0.1);
+  transition: all 0.3s ease;
+}
+
+.project-selector:active {
+  background: rgba(255, 255, 255, 0.8);
+  transform: scale(0.98);
+}
+
+.project-name {
+  font-size: 28rpx;
+  color: #2E7D32;
+  font-weight: 500;
+}
+
+.project-arrow {
+  font-size: 20rpx;
+  color: #4CAF50;
+  opacity: 0.6;
+}
+
+.project-create-btn {
+  width: 72rpx;
+  height: 72rpx;
+  background: linear-gradient(135deg, #81C784 0%, #66BB6A 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 16rpx rgba(102, 187, 106, 0.3);
+  transition: all 0.3s ease;
+}
+
+.project-create-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 2rpx 8rpx rgba(102, 187, 106, 0.4);
+}
+
+.create-icon {
+  font-size: 36rpx;
+  color: #FFFFFF;
+  line-height: 1;
+  font-weight: 300;
+}
+
+/* 今日统计 */
+.today-stats {
+  width: 100%;
+  max-width: 600rpx;
+  height: 48rpx;
+  background: rgba(46, 125, 50, 0.08);
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 60rpx;
+  border: 2rpx solid rgba(46, 125, 50, 0.1);
+}
+
+.stats-text {
+  font-size: 24rpx;
+  color: #2E7D32;
+  opacity: 0.7;
+  letter-spacing: 1rpx;
+}
+
+/* 计时器主体区域 */
+.timer-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+}
+
+/* 呼吸光环 */
+.aura-ring {
+  position: absolute;
+  width: 600rpx;
+  height: 600rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(129, 199, 132, 0.1) 0%, rgba(129, 199, 132, 0) 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 0;
+}
+
+/* 呼吸动画 */
+.aura-ring.breathing {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+/* 内圈光环 */
+.aura-ring-inner {
+  width: 480rpx;
+  height: 480rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(76, 175, 80, 0.05) 0%, rgba(76, 175, 80, 0) 70%);
+  border: 2rpx solid rgba(129, 199, 132, 0.2);
+}
+
+/* 运行时内圈旋转 */
+.aura-ring.breathing .aura-ring-inner {
+  animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 时间显示 */
+.time-display {
+  position: relative;
+  z-index: 1;
+  font-size: 96rpx;
+  font-weight: 200;
+  color: #1B5E20;
+  font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+  letter-spacing: 8rpx;
+  text-shadow: 0 4rpx 20rpx rgba(27, 94, 32, 0.1);
+}
+
+/* 状态提示 */
+.status-hint {
+  position: relative;
+  z-index: 1;
+  margin-top: 60rpx;
+  font-size: 26rpx;
+  color: #4CAF50;
+  opacity: 0.7;
+  letter-spacing: 2rpx;
+}
+
+/* 控制按钮区域 */
+.controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+  margin-bottom: 60rpx;
+}
+
+/* 按钮基础样式 */
+.btn {
+  min-width: 320rpx;
+  height: 100rpx;
+  border-radius: 50rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  font-size: 30rpx;
+  transition: all 0.3s ease;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+}
+
+.btn::after {
+  border: none;
+}
+
+.btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.12);
+}
+
+/* 按钮图标 */
+.btn-icon {
+  font-size: 32rpx;
+}
+
+/* 按钮文字 */
+.btn-text {
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+/* 开始按钮 - 绿色渐变 */
+.btn-start {
+  background: linear-gradient(135deg, #81C784 0%, #66BB6A 100%);
+  color: #FFFFFF;
+}
+
+/* 暂停按钮 - 琥珀色 */
+.btn-pause {
+  background: linear-gradient(135deg, #FFB74D 0%, #FFA726 100%);
+  color: #FFFFFF;
+}
+
+/* 结束按钮 - 青色 */
+.btn-finish {
+  background: linear-gradient(135deg, #4DB6AC 0%, #26A69A 100%);
+  color: #FFFFFF;
+}
+
+/* 重置按钮 - 灰色 */
+.btn-reset {
+  background: linear-gradient(135deg, #BDBDBD 0%, #9E9E9E 100%);
+  color: #FFFFFF;
+}
+
+/* 底部提示 */
+.footer {
+  margin-top: auto;
+  padding-top: 40rpx;
+}
+
+.footer-text {
+  font-size: 24rpx;
+  color: #4CAF50;
+  opacity: 0.5;
+  letter-spacing: 2rpx;
+}
+
+/* 弹窗遮罩 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.modal-mask.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 弹窗容器 */
+.modal-container {
+  width: 640rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+  transform: scale(0.9);
+  transition: all 0.3s ease;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-mask.show .modal-container {
+  transform: scale(1);
+}
+
+/* 弹窗头部 */
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx;
+  border-bottom: 2rpx solid #F4F6F9;
+  flex-shrink: 0;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2E7D32;
+}
+
+.modal-close {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: #BDC3C7;
+}
+
+/* 弹窗内容 */
+.modal-body {
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+  overflow-y: auto;
+}
+
+/* 项目列表 */
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.project-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx;
+  background: #F8FAFC;
+  border-radius: 16rpx;
+  border: 2rpx solid #ECF0F1;
+  transition: all 0.3s ease;
+}
+
+.project-list-item.active {
+  background: rgba(129, 199, 132, 0.1);
+  border-color: #81C784;
+}
+
+.project-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.project-item-name {
+  font-size: 28rpx;
+  color: #2C3E50;
+  font-weight: 500;
+}
+
+.project-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.mode-tag {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  font-weight: 500;
+}
+
+.mode-tag.mode-countup {
+  background: #E8F5E9;
+  color: #4CAF50;
+}
+
+.mode-tag.mode-countdown {
+  background: #FFF3E0;
+  color: #FF9800;
+}
+
+.project-item-time {
+  font-size: 22rpx;
+  color: #95A5A6;
+}
+
+/* 项目操作按钮 */
+.project-item-actions {
+  display: flex;
+  gap: 12rpx;
+}
+
+.action-btn {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 24rpx;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+}
+
+.action-btn:active {
+  opacity: 1;
+  transform: scale(0.9);
+}
+
+.edit-btn {
+  background: #E3F2FD;
+}
+
+.delete-btn {
+  background: #FFEBEE;
+}
+
+/* 项目空状态 */
+.project-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 96rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.4;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #7F8C8D;
+}
+
+/* 表单组 */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.form-label {
+  font-size: 26rpx;
+  color: #7F8C8D;
+  font-weight: 500;
+}
+
+/* 表单输入 */
+.form-input {
+  height: 88rpx;
+  background: #F8FAFC;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  color: #2C3E50;
+  border: 2rpx solid #ECF0F1;
+  box-sizing: border-box;
+}
+
+.form-input::placeholder {
+  color: #BDC3C7;
+}
+
+/* 模式选项 */
+.mode-options {
+  display: flex;
+  gap: 16rpx;
+}
+
+.mode-option {
+  flex: 1;
+  height: 88rpx;
+  background: #F8FAFC;
+  border-radius: 12rpx;
+  border: 2rpx solid #ECF0F1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  transition: all 0.3s ease;
+}
+
+.mode-option.active {
+  background: rgba(129, 199, 132, 0.1);
+  border-color: #81C784;
+}
+
+.mode-option-icon {
+  font-size: 28rpx;
+}
+
+.mode-option-text {
+  font-size: 26rpx;
+  color: #2C3E50;
+}
+
+/* 时长选项 */
+.time-options {
+  display: flex;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+
+.time-option {
+  padding: 16rpx 24rpx;
+  background: #F8FAFC;
+  border-radius: 12rpx;
+  border: 2rpx solid #ECF0F1;
+  font-size: 26rpx;
+  color: #2C3E50;
+  transition: all 0.3s ease;
+}
+
+.time-option.active {
+  background: rgba(255, 152, 0, 0.1);
+  border-color: #FF9800;
+  color: #FF9800;
+}
+
+/* 自定义时长 */
+.custom-time {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-top: 16rpx;
+  padding: 16rpx 24rpx;
+  background: #F8FAFC;
+  border-radius: 12rpx;
+  border: 2rpx solid #ECF0F1;
+}
+
+.custom-time-label {
+  font-size: 24rpx;
+  color: #7F8C8D;
+}
+
+.custom-time-input {
+  flex: 1;
+  min-width: 0;
+  font-size: 26rpx;
+  color: #2C3E50;
+}
+
+.custom-time-unit {
+  font-size: 24rpx;
+  color: #7F8C8D;
+}
+
+/* 弹窗底部 */
+.modal-footer {
+  display: flex;
+  gap: 16rpx;
+  padding: 24rpx 32rpx;
+  border-top: 2rpx solid #F4F6F9;
+  flex-shrink: 0;
+}
+
+.btn-cancel {
+  background: #F8FAFC;
+  color: #7F8C8D;
+  border: 2rpx solid #ECF0F1;
+}
+
+.btn-confirm {
+  background: linear-gradient(135deg, #81C784 0%, #66BB6A 100%);
+  color: #FFFFFF;
+}
+
+.btn-confirm[disabled] {
+  opacity: 0.5;
+}

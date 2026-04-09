@@ -1,0 +1,102 @@
+<!--pages/calendar/calendar.wxml-->
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="title">研友日历</text>
+  </view>
+
+  <!-- 月度日历网格 -->
+  <view class="calendar-widget {{isWeekView ? 'week-view' : 'month-view'}}"
+        bindtouchstart="onTouchStart"
+        bindtouchend="onTouchEnd">
+    <!-- 顶部控制栏 -->
+    <view class="calendar-header">
+      <button class="month-btn" bindtap="onPrevMonth">◀</button>
+      <text class="month-title">{{currentYear}}年 {{currentMonth}}月</text>
+      <button class="month-btn" bindtap="onNextMonth">▶</button>
+    </view>
+    <button class="today-btn" bindtap="onBackToToday">返回今天</button>
+
+    <!-- 星期表头 -->
+    <view class="weekdays-row">
+      <text class="weekday" wx:for="{{weekdays}}" wx:key="*this">{{item}}</text>
+    </view>
+
+    <!-- 日期网格 -->
+    <view class="days-grid">
+      <view
+        class="day-cell {{item.isToday ? 'today' : ''}} {{item.isSelected ? 'selected' : ''}} {{item.isOtherMonth ? 'other-month' : ''}}"
+        wx:for="{{calendarDays}}"
+        wx:key="dateStr"
+        bindtap="onSelectDay"
+        data-date="{{item.dateStr}}"
+      >
+        <text class="day-number">{{item.day}}</text>
+        <text class="today-dot" wx:if="{{item.isToday}}"></text>
+      </view>
+    </view>
+
+    <!-- 视图切换按钮 -->
+    <view class="view-toggle-btn" bindtap="toggleCalendarView">
+      <text class="toggle-text">{{isWeekView ? '▼ 点击展开月历' : '▲ 点击收起为周历'}}</text>
+    </view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-card">
+    <view class="stats-main">
+      <text class="stats-value">{{totalMinutes}}</text>
+      <text class="stats-unit">分钟</text>
+    </view>
+    <view class="stats-sub">
+      <text class="stats-label">今日专注 · {{recordCount}} 次记录</text>
+    </view>
+  </view>
+
+  <!--  研友来信 -->
+  <view class="ai-card">
+    <view class="ai-header">
+      <text class="ai-avatar">{{aiAvatar}}</text>
+      <text class="ai-title">研友来信</text>
+    </view>
+    <view class="ai-content">
+      <text class="ai-message">{{aiMessage}}</text>
+    </view>
+  </view>
+
+  <!-- 随笔记板块 -->
+  <view class="note-section">
+    <view class="note-header">
+      <text class="note-title">📝 随笔记</text>
+      <text class="note-date">{{displayDate}}</text>
+    </view>
+    <view class="note-content">
+      <textarea
+        class="note-textarea"
+        placeholder="写下今天的闪光点，一两句话也很棒..."
+        placeholder-class="note-placeholder"
+        value="{{noteContent}}"
+        bindinput="onNoteInput"
+        maxlength="1000"
+        auto-height
+        disabled="{{noteLoading}}"
+      />
+      <view class="note-footer">
+        <text class="note-count" wx:if="{{noteLength >= 800}}">已输入 {{noteLength}}/1000 字</text>
+        <button
+          class="note-save-btn"
+          bindtap="onSaveNote"
+          disabled="{{noteSaving}}"
+          loading="{{noteSaving}}"
+        >
+          {{noteSaving ? '保存中...' : '保存'}}
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer">
+    <text class="footer-text">每一分钟的专注，都值得被记录</text>
+  </view>
+</view>

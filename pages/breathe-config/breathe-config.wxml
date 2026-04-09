@@ -1,0 +1,83 @@
+<!--pages/breathe-config/breathe-config.wxml-->
+<view class="config-container">
+  <!-- 标题区域 -->
+  <view class="header-section">
+    <text class="mode-icon">{{ modeInfo.icon }}</text>
+    <text class="page-title">{{ modeInfo.name }}</text>
+    <text class="page-subtitle">{{ modeInfo.description }}</text>
+  </view>
+
+  <!-- 配置选项区域 -->
+  <view class="config-section">
+
+    <!-- 训练时长选择 -->
+    <view class="config-item">
+      <text class="config-label">训练时长</text>
+      <picker class="config-picker" mode="selector" range="{{ durationOptions }}"
+        value="{{ durationIndex }}" bindchange="onDurationChange">
+        <view class="picker-value">
+          <text>{{ selectedDuration }} 分钟</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 呼吸节奏选择 -->
+    <view class="config-item">
+      <text class="config-label">呼吸节奏</text>
+      <picker class="config-picker" mode="selector" range="{{ paceOptions }}"
+        value="{{ paceIndex }}" bindchange="onPaceChange">
+        <view class="picker-value">
+          <text>{{ selectedPace }} 次/分</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+  </view>
+
+  <!-- 预览区域 -->
+  <view class="preview-section">
+    <text class="preview-title">呼吸节奏预览</text>
+    <view class="preview-content">
+
+      <!-- 平衡模式预览 -->
+      <block wx:if="{{ mode === 'balance' }}">
+        <view class="phase-preview">
+          <text class="phase-name">吸气</text>
+          <text class="phase-time">{{ phasePreview.inhale }} 秒</text>
+        </view>
+        <view class="preview-divider">→</view>
+        <view class="phase-preview">
+          <text class="phase-name">呼气</text>
+          <text class="phase-time">{{ phasePreview.exhale }} 秒</text>
+        </view>
+      </block>
+
+      <!-- 舒缓模式预览 -->
+      <block wx:else>
+        <view class="phase-preview">
+          <text class="phase-name">吸气</text>
+          <text class="phase-time">{{ phasePreview.inhale }} 秒</text>
+        </view>
+        <view class="preview-divider">→</view>
+        <view class="phase-preview">
+          <text class="phase-name">屏气</text>
+          <text class="phase-time">{{ phasePreview.hold }} 秒</text>
+        </view>
+        <view class="preview-divider">→</view>
+        <view class="phase-preview">
+          <text class="phase-name">呼气</text>
+          <text class="phase-time">{{ phasePreview.exhale }} 秒</text>
+        </view>
+      </block>
+
+    </view>
+    <text class="preview-hint">共 {{ totalCycles }} 个呼吸周期</text>
+  </view>
+
+  <!-- 开始按钮 -->
+  <view class="button-section">
+    <button class="start-btn" bindtap="onStartTraining">开始训练</button>
+  </view>
+</view>

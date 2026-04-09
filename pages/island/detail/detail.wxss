@@ -1,0 +1,981 @@
+/* pages/island/detail.wxss */
+.page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #F4F6F9;
+}
+
+/* 加载状态 */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #BDC3C7;
+}
+
+.content-area {
+  flex: 1;
+  height: 0;
+}
+
+/* 帖子卡片 */
+.post-card {
+  background: #fff;
+  margin: 20rpx 30rpx;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.04);
+}
+
+/* 作者信息区域 */
+.author-section {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+  padding: 16rpx;
+  background: #F8F9FA;
+  border-radius: 12rpx;
+}
+
+.author-avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5B7FB3 0%, #7BA3D4 100%);
+  flex-shrink: 0;
+}
+
+.author-nickname {
+  font-size: 28rpx;
+  color: #5B7FB3;
+  font-weight: 500;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.category-tag {
+  padding: 8rpx 20rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.category-tag.category-treehole {
+  background: #E8F5E9;
+  color: #4CAF50;
+}
+
+.category-tag.category-help {
+  background: #FFF3E0;
+  color: #FF9800;
+}
+
+.category-tag.category-success {
+  background: #E3F2FD;
+  color: #5B7FB3;
+}
+
+.post-time {
+  font-size: 22rpx;
+  color: #BDC3C7;
+}
+
+.post-content {
+  margin-bottom: 24rpx;
+}
+
+.post-text {
+  font-size: 30rpx;
+  color: #2C3E50;
+  line-height: 1.8;
+  word-break: break-all;
+}
+
+/* 帖子图片展示 */
+.post-images {
+  margin: 20rpx 0;
+}
+
+.post-images-grid {
+  display: grid;
+  gap: 12rpx;
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 500rpx;
+}
+
+.post-image-item {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 12rpx;
+  background: #F4F6F9;
+  transition: transform 0.2s ease;
+}
+
+.post-image-item:active {
+  transform: scale(0.98);
+}
+
+.post-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #ECF0F1;
+}
+
+/* 左侧操作按钮区 */
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex-shrink: 0;
+}
+
+/* 右侧统计按钮区 */
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex-shrink: 0;
+}
+
+/* 回应数量按钮 - 统一尺寸（自适应宽度以显示数字） */
+.reply-count-hint {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4rpx;
+  min-width: 56rpx !important;
+  height: 56rpx !important;
+  padding: 0 16rpx !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  background: #F4F6F9;
+  border-radius: 50rpx !important;
+  transition: all 0.3s ease;
+  box-sizing: border-box !important;
+}
+
+.reply-count-hint:active {
+  background: #ECF0F1;
+  transform: scale(0.95);
+}
+
+.reply-icon {
+  font-size: 28rpx;
+}
+
+.reply-count {
+  font-size: 20rpx;
+  color: #666 !important;
+  font-weight: 500;
+  z-index: 1;
+}
+
+/* 抱抱按钮 - 统一尺寸（自适应宽度以显示数字） */
+.hug-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4rpx;
+  min-width: 56rpx !important;
+  height: 56rpx !important;
+  padding: 0 16rpx !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  background: #F4F6F9;
+  border-radius: 50rpx !important;
+  transition: all 0.3s ease;
+  box-sizing: border-box !important;
+}
+
+.hug-btn:active {
+  background: #ECF0F1;
+  transform: scale(0.95);
+}
+
+.hug-btn.hugged-active {
+  background: #FEE;
+}
+
+.hug-btn.hugged-active .hug-icon {
+  color: #FF6B6B;
+}
+
+.hug-icon {
+  font-size: 28rpx;
+}
+
+.hug-count {
+  font-size: 20rpx;
+  color: #666 !important;
+  font-weight: 500;
+  z-index: 1;
+}
+
+/* 评论区域 */
+.comments-section {
+  margin: 20rpx 30rpx;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding: 0 10rpx;
+}
+
+.title-text {
+  font-size: 28rpx;
+  color: #2C3E50;
+  font-weight: 500;
+}
+
+.title-count {
+  font-size: 24rpx;
+  color: #BDC3C7;
+  margin-left: 8rpx;
+}
+
+.empty-comments {
+  text-align: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: #BDC3C7;
+}
+
+/* 操作按钮行 */
+/* 操作按钮（已合并到 post-footer 中，此处保留样式定义） */
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.action-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 56rpx !important;
+  min-width: 56rpx !important;
+  max-width: 56rpx !important;
+  height: 56rpx !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  background: #F4F6F9;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  box-sizing: border-box !important;
+}
+
+.action-btn:active {
+  background: #ECF0F1;
+  transform: scale(0.95);
+}
+
+.action-btn.delete-btn {
+  background: #FEE;
+}
+
+.action-btn.delete-btn:active {
+  background: #FDD;
+}
+
+/* 分享按钮 - 覆盖微信默认样式，保持圆形按钮外观 */
+.action-btn.share-btn {
+  background-color: #F4F6F9 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  width: 56rpx !important;
+  min-width: 56rpx !important;
+  max-width: 56rpx !important;
+  height: 56rpx !important;
+  border-radius: 50% !important;
+  border: none !important;
+  box-sizing: border-box !important;
+}
+
+.action-btn.share-btn::after {
+  border: none !important;
+}
+
+.action-icon {
+  font-size: 28rpx;
+}
+
+/* 举报按钮样式 */
+.action-btn.report-btn {
+  background: #FFF9E6;
+}
+
+.action-btn.report-btn:active {
+  background: #FFF3CC;
+}
+
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  padding: 0 8rpx;
+}
+
+/* 父评论样式 */
+.comment-item.parent {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  margin-bottom: 0;
+}
+
+.comment-item.parent:last-child {
+  margin-bottom: 0;
+}
+
+/* 子评论缩进样式 */
+.comment-item.child {
+  margin-left: 60rpx;
+  padding: 20rpx 24rpx;
+  background: #F8F9FA;
+  border-left: 3rpx solid #E0E0E0;
+  border-radius: 0 16rpx 16rpx 16rpx;
+  margin-top: 16rpx;
+  box-shadow: none;
+}
+
+/* 展开/收起按钮 */
+.expand-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  margin-top: 16rpx;
+  margin-left: 60rpx;
+  padding: 12rpx 24rpx;
+  background: transparent;
+  transition: all 0.2s;
+}
+
+.expand-btn:active {
+  opacity: 0.7;
+}
+
+.expand-text {
+  font-size: 24rpx;
+  color: #5B7FB3;
+}
+
+.expand-icon {
+  font-size: 20rpx;
+  color: #5B7FB3;
+}
+
+.comment-item.child .author-avatar-img,
+.comment-item.child .author-avatar-text {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.comment-item.child .author-avatar-text {
+  font-size: 20rpx;
+}
+
+.comment-item.child .author-name {
+  font-size: 24rpx;
+}
+
+.comment-item.child .comment-text {
+  font-size: 26rpx;
+}
+
+.comment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.author-info {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+.author-avatar-img {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.author-avatar-text {
+  width: 48rpx;
+  height: 48rpx;
+  background: linear-gradient(135deg, #5B7FB3 0%, #7BA3D4 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  color: #fff;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.author-name {
+  font-size: 24rpx;
+  color: #5B7FB3;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+/* 回复 @文本样式 */
+.reply-to-text {
+  font-size: 22rpx;
+  color: #7F8C8D;
+  margin-left: 8rpx;
+}
+
+.comment-time {
+  font-size: 20rpx;
+  color: #BDC3C7;
+}
+
+.comment-content {
+  margin-bottom: 12rpx;
+}
+
+.comment-text {
+  font-size: 26rpx;
+  color: #2C3E50;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+/* 评论图片展示 */
+.comment-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 12rpx;
+}
+
+.comment-image-item {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  background: #F4F6F9;
+}
+
+.comment-image {
+  width: 100%;
+  height: 100%;
+}
+
+.comment-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 12rpx;
+}
+
+/* 评论操作栏 */
+.comment-actions {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #F0F0F0;
+}
+
+/* 点赞按钮 */
+.like-btn, .reply-btn {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 50rpx;
+  background: #F4F6F9;
+  font-size: 24rpx;
+  color: #666;
+  transition: all 0.2s;
+}
+
+.like-btn:active, .reply-btn:active {
+  transform: scale(0.95);
+  background: #ECF0F1;
+}
+
+.like-btn.liked {
+  background: #FEE;
+  color: #FF6B6B;
+}
+
+.like-btn.liked .like-icon {
+  animation: heartBeat 0.3s ease;
+}
+
+@keyframes heartBeat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* 删除按钮 */
+.delete-btn {
+  padding: 8rpx 16rpx;
+  border-radius: 50rpx;
+  background: #FFF0F0;
+  font-size: 24rpx;
+  color: #FF6B6B;
+  margin-left: auto;
+}
+
+.delete-btn:active {
+  background: #FFE0E0;
+}
+
+.like-icon {
+  font-size: 24rpx;
+}
+
+.like-count {
+  font-size: 20rpx;
+  color: #7F8C8D;
+}
+
+.bottom-spacer {
+  height: 140rpx;
+}
+
+/* 漂浮爱心 */
+.hearts-container {
+  position: fixed;
+  bottom: 140rpx;
+  right: 0;
+  width: 400rpx;
+  height: 400rpx;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: 0;
+  font-size: 48rpx;
+  animation-name: floatUp;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translate(0, 0) scale(var(--scale, 1));
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--end-x, 30rpx), -350rpx) scale(calc(var(--scale, 1) * 1.2));
+    opacity: 0;
+  }
+}
+
+/* 常驻底栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-top: 1rpx solid #ECF0F1;
+  padding: 16rpx 20rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.05);
+  z-index: 100;
+}
+
+/* 底部常驻栏的抱抱按钮 - 宽按钮样式 */
+.bottom-bar .hug-btn {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8rpx !important;
+  padding: 16rpx 24rpx !important;
+  background: linear-gradient(135deg, #FFF9E6 0%, #FFF9E6 100%) !important;
+  border-radius: 50rpx !important;
+  box-shadow: 0 8rpx 20rpx rgba(91, 127, 179, 0.3);
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  min-width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+}
+
+.fake-input {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F4F6F9;
+  border-radius: 50rpx;
+  padding: 20rpx 24rpx;
+  transition: all 0.3s ease;
+}
+
+.fake-input:active {
+  background: #ECF0F1;
+}
+
+.fake-input-placeholder {
+  font-size: 26rpx;
+  color: #BDC3C7;
+}
+
+.fake-input-icon {
+  font-size: 28rpx;
+  color: #7F8C8D;
+}
+
+/* 底部常驻栏的抱抱按钮样式（覆盖之前的通用样式） */
+.bottom-bar .hug-btn {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8rpx !important;
+  padding: 16rpx 24rpx !important;
+  background: linear-gradient(135deg, #FFF9E6 0%, #FFF9E6 100%) !important;
+  border-radius: 50rpx !important;
+  box-shadow: 0 8rpx 20rpx rgba(91, 127, 179, 0.3);
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  min-width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+}
+
+.bottom-bar .hug-btn.animating {
+  animation: hugPulse 0.4s ease;
+}
+
+/* 底部常驻栏已点赞高亮样式 */
+.bottom-bar .hug-btn.hugged-active {
+  background: linear-gradient(135deg, #FFF9E6 0%, #FFF9E6 100%) !important;
+  box-shadow: 0 5rpx 5rpx rgba(255, 107, 107, 0.3);
+}
+
+.bottom-bar .hug-btn-hover {
+  transform: scale(0.95);
+  box-shadow: 0 5rpx 5rpx rgba(91, 127, 179, 0.3);
+}
+
+.bottom-bar .hug-btn.hugged-active.hug-btn-hover {
+  box-shadow: 0 5rpx 5rpx rgba(255, 107, 107, 0.3);
+}
+
+/* 底部常驻栏的图标、文字、数字样式 */
+.bottom-bar .hug-icon {
+  font-size: 28rpx;
+  color: #fff;
+}
+
+.bottom-bar .hug-label {
+  font-size: 24rpx;
+  color: #fff;
+  font-weight: 500;
+}
+
+.bottom-bar .hug-count {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.8) !important;
+  margin-left: 4rpx;
+  z-index: 1;
+}
+
+@keyframes hugPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 收藏数量显示 - 统一尺寸（自适应宽度以显示数字） */
+.fav-count-hint {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4rpx;
+  min-width: 56rpx !important;
+  height: 56rpx !important;
+  padding: 0 16rpx !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  background: #FFF9E6;
+  border-radius: 50rpx !important;
+  transition: all 0.3s ease;
+  box-sizing: border-box !important;
+}
+
+.fav-icon {
+  font-size: 28rpx;
+}
+
+.fav-count {
+  font-size: 20rpx;
+  color: #F5A623 !important;
+  font-weight: 500;
+  z-index: 1;
+}
+
+/* 回复面板遮罩 */
+.reply-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0);
+  z-index: 999;
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.reply-mask.show {
+  background: rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+}
+
+/* 回复面板 */
+.reply-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 0;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  max-height: 80vh;
+  z-index: 1000;
+}
+
+.reply-panel.show {
+  transform: translateY(0);
+}
+
+/* 面板头部 */
+.reply-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 30rpx;
+  border-bottom: 1rpx solid #ECF0F1;
+}
+
+.reply-panel-title {
+  font-size: 28rpx;
+  color: #2C3E50;
+  font-weight: 500;
+}
+
+.reply-panel-close {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #F4F6F9;
+}
+
+.close-icon {
+  font-size: 28rpx;
+  color: #7F8C8D;
+}
+
+/* 输入区域 */
+.reply-input-area {
+  padding: 24rpx 30rpx;
+  position: relative;
+}
+
+.reply-textarea {
+  width: 100%;
+  min-height: 200rpx;
+  font-size: 28rpx;
+  color: #2C3E50;
+  line-height: 1.6;
+  background: #F4F6F9;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+.reply-placeholder {
+  color: #BDC3C7;
+}
+
+.char-count {
+  position: absolute;
+  bottom: 36rpx;
+  right: 40rpx;
+  font-size: 22rpx;
+  color: #BDC3C7;
+}
+
+/* 图片选择区域 */
+.reply-images-area {
+  padding: 0 30rpx 24rpx;
+}
+
+.images-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.image-thumb-item {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.image-thumb {
+  width: 100%;
+  height: 100%;
+  background: #F4F6F9;
+}
+
+.image-delete {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-icon {
+  font-size: 24rpx;
+  color: #fff;
+  line-height: 1;
+}
+
+.image-upload-btn {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  background: #F4F6F9;
+  border: 2rpx dashed #D0D0D0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.upload-icon {
+  font-size: 48rpx;
+  color: #BDC3C7;
+  line-height: 1;
+}
+
+.upload-text {
+  font-size: 22rpx;
+  color: #BDC3C7;
+}
+
+.image-hint {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #BDC3C7;
+}
+
+/* 发送按钮 */
+.reply-send-btn {
+  margin: 0 30rpx 24rpx;
+  padding: 24rpx;
+  background: #ECF0F1;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  transition: all 0.3s ease;
+}
+
+.reply-send-btn.active {
+  background: linear-gradient(135deg, #5B7FB3 0%, #7BA3D4 100%);
+  box-shadow: 0 8rpx 24rpx rgba(91, 127, 179, 0.3);
+}
+
+.send-text {
+  font-size: 28rpx;
+  color: #BDC3C7;
+  font-weight: 500;
+}
+
+.reply-send-btn.active .send-text {
+  color: #fff;
+}
+
+.send-arrow {
+  font-size: 28rpx;
+  color: #BDC3C7;
+}
+
+.reply-send-btn.active .send-arrow {
+  color: #fff;
+}

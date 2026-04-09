@@ -1,0 +1,66 @@
+<!--pages/island/publish.wxml-->
+<view class="container">
+  <view class="form">
+    <view class="form-item">
+      <text class="label">选择分类</text>
+      <view class="category-list">
+        <view
+          class="category-item {{selectedCategory === '树洞' ? 'active' : ''}}"
+          bindtap="onSelectCategory"
+          data-category="树洞"
+        >
+          🌳 树洞
+        </view>
+        <view
+          class="category-item {{selectedCategory === '求助' ? 'active' : ''}}"
+          bindtap="onSelectCategory"
+          data-category="求助"
+        >
+          🆘 求助
+        </view>
+        <view
+          class="category-item {{selectedCategory === '上岸' ? 'active' : ''}}"
+          bindtap="onSelectCategory"
+          data-category="上岸"
+        >
+          🎓 上岸
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="label">内容</text>
+      <textarea
+        class="textarea"
+        placeholder="分享你的心情，这里是一个安全的树洞..."
+        value="{{content}}"
+        bindinput="onContentInput"
+        maxlength="500"
+        auto-height
+      />
+      <text class="char-count">{{content.length}}/500</text>
+    </view>
+
+    <view class="form-item">
+      <text class="label">添加图片（可选）</text>
+      <view class="image-upload">
+        <view class="image-grid">
+          <!-- 已上传的图片 -->
+          <view class="image-item" wx:for="{{images}}" wx:key="index">
+            <image class="uploaded-image" src="{{item}}" mode="aspectFill" />
+            <view class="delete-btn" catchtap="onRemoveImage" data-index="{{index}}">
+              <text class="delete-icon">×</text>
+            </view>
+          </view>
+          <!-- 添加按钮（最多4张） -->
+          <view class="image-item add-btn" wx:if="{{images.length < 4}}" bindtap="onChooseImage">
+            <text class="add-icon">+</text>
+            <text class="add-text">{{images.length}}/4</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <button class="submit-btn" bindtap="onSubmit">发布</button>
+  </view>
+</view>

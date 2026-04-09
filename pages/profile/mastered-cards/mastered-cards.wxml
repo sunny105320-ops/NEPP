@@ -1,0 +1,43 @@
+<!--pages/profile/mastered-cards/mastered-cards.wxml-->
+<view class="mastered-container">
+  <!-- 标题区 -->
+  <view class="header-section">
+    <text class="page-title">已掌握卡片</text>
+    <text class="page-subtitle">{{masteredCards.length}} 张卡片</text>
+  </view>
+
+  <!-- 卡片列表 -->
+  <scroll-view class="cards-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <!-- 空状态 -->
+    <view wx:if="{{masteredCards.length === 0}}" class="empty-state">
+      <text class="empty-icon">📚</text>
+      <text class="empty-title">还没有掌握的卡片哦</text>
+      <text class="empty-desc">去口袋卡片里转转吧~</text>
+      <button class="btn-go-cards" bindtap="goToCards">
+        <text>前往口袋卡片</text>
+      </button>
+    </view>
+
+    <!-- 卡片列表 -->
+    <view wx:else class="cards-list">
+      <view class="mastered-card-item" wx:for="{{masteredCards}}" wx:key="_id">
+        <!-- 学科标签 -->
+        <view class="card-category-tag {{item.category}}">
+          <text class="category-icon">{{categoryIcons[item.category]}}</text>
+          <text class="category-text">{{categoryNames[item.category]}}</text>
+        </view>
+
+        <!-- 问题内容 -->
+        <view class="card-front-content">
+          <text class="card-text">{{item.front}}</text>
+        </view>
+
+        <!-- 掌握时间 -->
+        <view class="card-mastered-time">
+          <text class="time-icon">✓</text>
+          <text class="time-text">已掌握</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

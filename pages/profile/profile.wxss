@@ -1,0 +1,218 @@
+/* pages/profile/profile.wxss */
+
+.profile-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e0f7fa 0%, #ffffff 100%);
+  padding: 40rpx 32rpx;
+}
+
+/* 个人名片区 */
+.user-info-section {
+  display: flex;
+  align-items: center;
+  background: #e0f7fa;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  position: relative;
+}
+
+.user-info-section:active {
+  background-color: #FAFAFA;
+}
+
+.avatar-container {
+  margin-right: 24rpx;
+}
+
+.user-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background-color: #F0F0F0;
+  display: block;
+}
+
+.user-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.user-nickname {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2C3E50;
+  line-height: 1.4;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+/* 小数据栏 */
+.user-mini-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.mini-stat-item {
+  font-size: 24rpx;
+  color: #7a7a7a;
+  line-height: 1.3;
+}
+
+.mini-stat-divider {
+  font-size: 24rpx;
+  color: #D0D0D0;
+  margin: 0 8rpx;
+}
+
+/* 数据统计区 */
+.stats-section {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16rpx;
+  margin-bottom: 32rpx;
+}
+
+.stat-card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 32rpx 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  min-height: 180rpx;
+}
+
+.stat-value {
+  font-size: 52rpx;
+  font-weight: 700;
+  color: #5B7FB3;
+  line-height: 1;
+  margin-bottom: 12rpx;
+}
+
+.stat-label {
+  font-size: 26rpx;
+  color: #7A7A7A;
+  margin-bottom: 4rpx;
+  line-height: 1.3;
+}
+
+.stat-unit {
+  font-size: 22rpx;
+  color: #A0A0A0;
+  line-height: 1.2;
+}
+
+/* 功能列表区 */
+.menu-section {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+  min-height: 100rpx;
+}
+
+.menu-item-last {
+  border-bottom: none;
+}
+
+.menu-item-hover {
+  background-color: #FAFAFA;
+}
+
+.menu-text {
+  font-size: 30rpx;
+  color: #2C3E50;
+  font-weight: 400;
+}
+
+.menu-arrow {
+  font-size: 40rpx;
+  color: #C0C0C0;
+  font-weight: 300;
+  transform: scaleX(0.6);
+}
+
+/* 菜单项右侧区域 */
+.menu-item-right {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+/* 未读消息徽标 */
+.notification-badge {
+  min-width: 36rpx;
+  height: 36rpx;
+  padding: 0 8rpx;
+  background: #FF6B6B;
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge-text {
+  font-size: 20rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* 个人名片区箭头 */
+.section-arrow {
+  font-size: 40rpx;
+  color: #C0C0C0;
+  font-weight: 300;
+  transform: scaleX(0.6);
+  margin-left: 16rpx;
+}
+
+/* 注册提示卡片 */
+.register-tip-card {
+  background: linear-gradient(135deg, #FFEAA7 0%, #FFF9E6 100%);
+  border-radius: 20rpx;
+  padding: 24rpx 32rpx;
+  margin-bottom: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4rpx 16rpx rgba(255, 215, 0, 0.15);
+}
+
+.tip-text {
+  font-size: 28rpx;
+  color: #8B6914;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.register-btn {
+  background: #FFA726;
+  color: #FFFFFF;
+  padding: 16rpx 32rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  margin-left: 16rpx;
+}
+
+.register-btn:active {
+  background: #FB923C;
+}
+

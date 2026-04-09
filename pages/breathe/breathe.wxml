@@ -1,0 +1,89 @@
+<!--pages/breathe/breathe.wxml-->
+<view class="mode-select-container">
+  <!-- 标题区域 -->
+  <view class="header-section">
+    <text class="page-title">选择呼吸模式</text>
+    <text class="page-subtitle">找到最适合你的放松方式</text>
+  </view>
+
+  <!-- 模式卡片列表 -->
+  <view class="modes-list">
+
+    <!-- 平衡放松卡片 -->
+    <view class="mode-card" bindtap="onModeSelect" data-mode="balance">
+      <view class="mode-icon">{{ modes[0].icon }}</view>
+      <view class="mode-info">
+        <text class="mode-name">{{ modes[0].name }}</text>
+        <text class="mode-desc">{{ modes[0].description }}</text>
+      </view>
+      <view class="mode-arrow">→</view>
+    </view>
+
+    <!-- 舒缓解压卡片 -->
+    <view class="mode-card" bindtap="onModeSelect" data-mode="relieve">
+      <view class="mode-icon">{{ modes[1].icon }}</view>
+      <view class="mode-info">
+        <text class="mode-name">{{ modes[1].name }}</text>
+        <text class="mode-desc">{{ modes[1].description }}</text>
+      </view>
+      <view class="mode-arrow">→</view>
+    </view>
+
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="tip-section">
+    <text class="tip-text">💡 平衡放松适合初学者，舒缓解压适合想要更深度放松的用户</text>
+  </view>
+
+  <!-- 统计仪表板 -->
+  <view class="stats-dashboard">
+    <view class="stats-title">我的训练数据</view>
+
+    <!-- 统计卡片 -->
+    <view class="stats-cards">
+      <view class="stat-card">
+        <text class="stat-number">{{ totalSessions }}</text>
+        <text class="stat-label">总训练次数</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-number">{{ todayMinutes }}</text>
+        <text class="stat-label">今日训练（分钟）</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-number">{{ todaySessions }}</text>
+        <text class="stat-label">今日训练次数</text>
+      </view>
+    </view>
+
+    <!-- 最近记录 -->
+    <view class="records-section">
+      <view class="section-header">
+        <text class="section-title">最近记录</text>
+        <text class="clear-btn" bindtap="onClearRecords">清空</text>
+      </view>
+
+      <!-- 空状态 -->
+      <view wx:if="{{ recentRecords.length === 0 }}" class="empty-state">
+        <text class="empty-icon">📊</text>
+        <text class="empty-text">还没有训练记录</text>
+        <text class="empty-hint">开始第一次呼吸训练吧</text>
+      </view>
+
+      <!-- 记录列表 -->
+      <view wx:else class="records-list">
+        <view class="record-item" wx:for="{{ recentRecords }}" wx:key="id">
+          <view class="record-header">
+            <text class="record-mode">{{ modeNames[item.mode] }}</text>
+            <text class="record-time">{{ item.durationMinutes }}分钟 · {{ item.pacePerMinute }}次/分</text>
+          </view>
+          <view class="record-footer">
+            <text class="record-date">{{ item.createdAt }}</text>
+            <text wx:if="{{ item.completed }}" class="record-status completed">已完成</text>
+            <text wx:else class="record-status incomplete">未完成</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,54 @@
+<!--pages/register/index.wxml-->
+<view class="page">
+  <view class="container">
+    <!-- 欢迎文案 -->
+    <view class="welcome-section">
+      <text class="welcome-title">欢迎来到心屿</text>
+      <text class="welcome-subtitle">请完善你的信息开始旅程</text>
+    </view>
+
+    <!-- 头像选择 -->
+    <view class="avatar-section">
+      <button
+        class="avatar-btn"
+        open-type="chooseAvatar"
+        bind:chooseavatar="onChooseAvatar"
+      >
+        <image
+          class="avatar-image"
+          src="{{avatarUrl || '/images/icons/avatar.png'}}"
+          mode="aspectFill"
+        />
+        <view class="avatar-hint">点击选择头像</view>
+      </button>
+    </view>
+
+    <!-- 昵称输入 -->
+    <view class="nickname-section">
+      <text class="label">昵称</text>
+      <input
+        class="nickname-input"
+        type="nickname"
+        placeholder="请输入你的昵称"
+        value="{{nickName}}"
+        bindinput="onNicknameInput"
+        maxlength="20"
+      />
+      <text class="hint">{{nickName.length}}/20</text>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button
+      class="submit-btn"
+      bindtap="onSubmit"
+      disabled="{{submitting}}"
+    >
+      {{submitting ? '提交中...' : '开始使用'}}
+    </button>
+
+    <!-- 底部说明 -->
+    <view class="footer-hint">
+      <text>注册即表示同意《用户协议》和《隐私政策》</text>
+    </view>
+  </view>
+</view>

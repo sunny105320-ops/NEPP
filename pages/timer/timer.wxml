@@ -1,0 +1,248 @@
+<!--pages/timer/timer.wxml-->
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="title">无压力计时器</text>
+  </view>
+
+  <!-- 新增：专注项目管理区域 -->
+  <view class="project-section">
+    <view class="project-selector" bindtap="onShowProjectList">
+      <text class="project-name">{{currentProject.name}}</text>
+      <text class="project-arrow">▼</text>
+    </view>
+    <view class="project-create-btn" bindtap="onCreateProject">
+      <text class="create-icon">+</text>
+    </view>
+  </view>
+
+  <!-- 新增：今日统计 -->
+  <view class="today-stats">
+    <text class="stats-text">今日专注：{{todayCount}} 次</text>
+  </view>
+
+  <!-- 计时器主体 -->
+  <view class="timer-section">
+    <!-- 呼吸光环 -->
+    <view class="aura-ring {{status === 'running' ? 'breathing' : ''}}">
+      <view class="aura-ring-inner"></view>
+    </view>
+
+    <!-- 时间显示 -->
+    <view class="time-display">{{displayTime}}</view>
+
+    <!-- 状态提示 -->
+    <view class="status-hint">
+      <text wx:if="{{status === 'idle'}}">准备开始专注</text>
+      <text wx:if="{{status === 'running'}}">{{currentProject.mode === 'countdown' ? '专注中...' : '专注中...'}}</text>
+      <text wx:if="{{status === 'paused'}}">已暂停</text>
+    </view>
+  </view>
+
+  <!-- 控制按钮 -->
+  <view class="controls">
+    <!-- 开始按钮 -->
+    <button
+      class="btn btn-start"
+      wx:if="{{status === 'idle' || status === 'paused'}}"
+      bindtap="{{status === 'paused' ? 'onResume' : 'onStart'}}">
+      <text class="btn-icon">{{status === 'paused' ? '▶️' : '🌱'}}</text>
+      <text class="btn-text">{{status === 'paused' ? '继续' : '开始专注'}}</text>
+    </button>
+
+    <!-- 暂停按钮 -->
+    <button
+      class="btn btn-pause"
+      wx:if="{{status === 'running'}}"
+      bindtap="onPause">
+      <text class="btn-icon">⏸️</text>
+      <text class="btn-text">暂停</text>
+    </button>
+
+    <!-- 结束按钮 -->
+    <button
+      class="btn btn-finish"
+      wx:if="{{status === 'running' || status === 'paused'}}"
+      bindtap="onFinish">
+      <text class="btn-icon">🌟</text>
+      <text class="btn-text">结束并记录</text>
+    </button>
+
+    <!-- 重置按钮（空闲状态显示） -->
+    <button
+      class="btn btn-reset"
+      wx:if="{{status === 'idle' && totalSeconds > 0}}"
+      bindtap="reset">
+      <text class="btn-icon">🔄</text>
+      <text class="btn-text">重置</text>
+    </button>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer">
+    <text class="footer-text">静心专注，每分钟都是进步</text>
+  </view>
+</view>
+
+<!-- 项目列表弹窗 -->
+<view class="modal-mask {{showProjectModal ? 'show' : ''}}" bindtap="onCloseProjectModal">
+  <view class="modal-container" catchtap="onStopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">选择项目</text>
+      <view class="modal-close" bindtap="onCloseProjectModal">✕</view>
+    </view>
+
+    <view class="modal-body">
+      <view class="project-list">
+        <view
+          class="project-list-item {{item._id === currentProject._id ? 'active' : ''}}"
+          wx:for="{{projectList}}"
+          wx:key="_id"
+          bindtap="onSelectProject"
+          data-id="{{item._id}}"
+        >
+          <view class="project-item-info">
+            <text class="project-item-name">{{item.name}}</text>
+            <view class="project-item-meta">
+              <view class="mode-tag mode-{{item.mode}}">
+                {{item.mode === 'countup' ? '正计时' : '倒计时'}}
+              </view>
+              <text class="project-item-time" wx:if="{{item.mode === 'countdown'}}">
+                {{item.countdownMinutes}}分钟
+              </text>
+            </view>
+          </view>
+          <view class="project-item-actions">
+            <view
+              class="action-btn edit-btn"
+              bindtap="onEditProject"
+              data-id="{{item._id}}"
+              catchtap="onStopPropagation"
+            >
+              <text>✏️</text>
+            </view>
+            <view
+              class="action-btn delete-btn"
+              bindtap="onDeleteProject"
+              data-id="{{item._id}}"
+              catchtap="onStopPropagation"
+            >
+              <text>🗑️</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 空状态 -->
+        <view class="project-empty" wx:if="{{projectList.length === 0}}">
+          <text class="empty-icon">📁</text>
+          <text class="empty-text">还没有创建项目</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 创建/编辑项目弹窗 -->
+<view class="modal-mask {{showCreateModal ? 'show' : ''}}" bindtap="onCloseCreateModal">
+  <view class="modal-container" catchtap="onStopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">{{isEditMode ? '编辑项目' : '新建项目'}}</text>
+      <view class="modal-close" bindtap="onCloseCreateModal">✕</view>
+    </view>
+
+    <view class="modal-body">
+      <!-- 项目名称 -->
+      <view class="form-group">
+        <text class="form-label">项目名称</text>
+        <input
+          class="form-input"
+          placeholder="输入项目名称"
+          value="{{projectForm.name}}"
+          bindinput="onProjectNameInput"
+          maxlength="30"
+        />
+      </view>
+
+      <!-- 计时模式 -->
+      <view class="form-group">
+        <text class="form-label">计时模式</text>
+        <view class="mode-options">
+          <view
+            class="mode-option {{projectForm.mode === 'countup' ? 'active' : ''}}"
+            bindtap="onModeChange"
+            data-mode="countup"
+          >
+            <text class="mode-option-icon">⏱️</text>
+            <text class="mode-option-text">正计时</text>
+          </view>
+          <view
+            class="mode-option {{projectForm.mode === 'countdown' ? 'active' : ''}}"
+            bindtap="onModeChange"
+            data-mode="countdown"
+          >
+            <text class="mode-option-icon">🍅</text>
+            <text class="mode-option-text">番茄钟</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 倒计时时长（仅倒计时模式显示） -->
+      <view class="form-group" wx:if="{{projectForm.mode === 'countdown'}}">
+        <text class="form-label">专注时长（分钟）</text>
+        <view class="time-options">
+          <view
+            class="time-option {{projectForm.countdownMinutes === 25 ? 'active' : ''}}"
+            bindtap="onTimeChange"
+            data-time="25"
+          >
+            25分钟
+          </view>
+          <view
+            class="time-option {{projectForm.countdownMinutes === 30 ? 'active' : ''}}"
+            bindtap="onTimeChange"
+            data-time="30"
+          >
+            30分钟
+          </view>
+          <view
+            class="time-option {{projectForm.countdownMinutes === 45 ? 'active' : ''}}"
+            bindtap="onTimeChange"
+            data-time="45"
+          >
+            45分钟
+          </view>
+          <view
+            class="time-option {{projectForm.countdownMinutes === 60 ? 'active' : ''}}"
+            bindtap="onTimeChange"
+            data-time="60"
+          >
+            60分钟
+          </view>
+        </view>
+        <!-- 自定义时长 -->
+        <view class="custom-time">
+          <text class="custom-time-label">自定义：</text>
+          <input
+            class="custom-time-input"
+            type="digit"
+            placeholder="分钟"
+            value="{{projectForm.countdownMinutes}}"
+            bindinput="onCustomTimeInput"
+          />
+          <text class="custom-time-unit">分钟</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="modal-footer">
+      <button class="btn btn-cancel" bindtap="onCloseCreateModal">取消</button>
+      <button
+        class="btn btn-confirm"
+        bindtap="onConfirmProject"
+        disabled="{{!projectForm.name}}"
+      >
+        {{isEditMode ? '保存' : '创建'}}
+      </button>
+    </view>
+  </view>
+</view>

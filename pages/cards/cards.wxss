@@ -1,0 +1,319 @@
+/* pages/cards/cards.wxss */
+
+/* 页面容器 - 清新薄荷绿到天蓝色渐变 */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 30rpx;
+  box-sizing: border-box;
+}
+
+/* 顶部标题 */
+.header {
+  width: 100%;
+  margin-bottom: 40rpx;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #5D4037;
+}
+
+/* 学科 Tab 栏 */
+.tabs-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 24rpx;
+  padding: 12rpx;
+  margin-bottom: 40rpx;
+  box-shadow: 0 8rpx 24rpx rgba(93, 64, 55, 0.1);
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 0;
+  border-radius: 20rpx;
+  transition: all 0.3s ease;
+}
+
+.tab-item.active {
+  background: linear-gradient(135deg, #FF9800 0%, #FF6F00 100%);
+  box-shadow: 0 4rpx 12rpx rgba(255, 152, 0, 0.3);
+}
+
+.tab-icon {
+  font-size: 36rpx;
+  margin-bottom: 8rpx;
+}
+
+.tab-text {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #8D6E63;
+}
+
+.tab-item.active .tab-text {
+  color: #FFFFFF;
+}
+
+/* 进度条 */
+.progress-bar {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 30rpx;
+}
+
+.progress-text {
+  font-size: 24rpx;
+  color: #8D6E63;
+  margin-bottom: 12rpx;
+  text-align: center;
+}
+
+.progress-line {
+  width: 100%;
+  height: 8rpx;
+  background: rgba(141, 110, 99, 0.2);
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FF9800 0%, #FF6F00 100%);
+  border-radius: 4rpx;
+  transition: width 0.3s ease;
+}
+
+/* 空状态 */
+.empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 60rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 40rpx;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20rpx);
+  }
+}
+
+.empty-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #5D4037;
+  margin-bottom: 16rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #8D6E63;
+}
+
+/* 卡片容器 */
+.card-container {
+  width: 100%;
+  height: 750rpx;
+  perspective: 1500rpx;
+  margin-bottom: 40rpx;
+}
+
+/* 卡片包装器 - 负责 3D 翻转 */
+.card-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+/* 翻转状态 */
+.card-wrapper.flipped {
+  transform: rotateY(180deg);
+}
+
+/* 卡片正反面公共样式 */
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 32rpx;
+  padding: 50rpx 40rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 16rpx 48rpx rgba(93, 64, 55, 0.15);
+}
+
+/* 学科分类颜色 */
+/* 政治 - 红色系 */
+.card-face.politics {
+  background: linear-gradient(145deg, #FFEBEE 0%, #FFCDD2 100%);
+  border: 2rpx solid #EF9A9A;
+}
+
+/* 英语 - 蓝色系 */
+.card-face.english {
+  background: linear-gradient(145deg, #E3F2FD 0%, #BBDEFB 100%);
+  border: 2rpx solid #90CAF9;
+}
+
+/* 数学 - 绿色系 */
+.card-face.math {
+  background: linear-gradient(145deg, #E8F5E9 0%, #C8E6C9 100%);
+  border: 2rpx solid #A5D6A7;
+}
+
+/* 卡片背面 */
+.card-back {
+  transform: rotateY(180deg);
+}
+
+/* 学科标签 */
+.card-category {
+  font-size: 22rpx;
+  color: rgba(93, 64, 55, 0.5);
+  margin-bottom: 24rpx;
+  letter-spacing: 2rpx;
+  text-transform: uppercase;
+}
+
+/* 卡片内容 */
+.card-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 34rpx;
+  color: #4E342E;
+  line-height: 1.6;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* 数学公式支持 - 自动换行和缩小 */
+.card-content.math {
+  font-size: 30rpx;
+  line-height: 1.8;
+}
+
+.card-content.math text {
+  display: inline-block;
+  max-width: 100%;
+}
+
+/* 点击提示 */
+.card-hint {
+  margin-top: 30rpx;
+  font-size: 22rpx;
+  color: rgba(93, 64, 55, 0.4);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* 按钮组包装器 - 动画浮现 */
+.buttons-wrapper {
+  width: 100%;
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.4s ease-out;
+}
+
+.buttons-wrapper.show {
+  height: 160rpx;
+  opacity: 1;
+}
+
+/* 按钮容器 */
+.buttons-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 24rpx;
+}
+
+/* 操作按钮 */
+.btn-review,
+.btn-mastered {
+  flex: 1;
+  height: 140rpx;
+  border-radius: 28rpx;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  transition: all 0.2s ease;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.1);
+}
+
+.btn-review::after,
+.btn-mastered::after {
+  border: none;
+}
+
+.btn-review:active,
+.btn-mastered:active {
+  transform: scale(0.95);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+}
+
+/* 按钮图标 */
+.btn-icon {
+  font-size: 44rpx;
+  margin-bottom: 8rpx;
+}
+
+/* 按钮文字 */
+.btn-text {
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+/* 需复习按钮 - 橙色 */
+.btn-review {
+  background: linear-gradient(135deg, #FFB74D 0%, #FF9800 100%);
+  color: #FFFFFF;
+}
+
+/* 已掌握按钮 - 绿色 */
+.btn-mastered {
+  background: linear-gradient(135deg, #81C784 0%, #66BB6A 100%);
+  color: #FFFFFF;
+}

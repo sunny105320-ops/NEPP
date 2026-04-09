@@ -1,0 +1,25 @@
+<!--pages/profile/settings.wxml-->
+<view class="settings-container">
+
+  <view class="settings-group">
+    <view class="settings-item">
+      <text class="settings-label">接收温柔推送</text>
+      <switch checked="{{ gentlePush }}" bindchange="toggleGentlePush" color="#5B7FB3" />
+    </view>
+
+    <view class="settings-item">
+      <text class="settings-label">AI 陪伴性格</text>
+      <picker
+        mode="selector"
+        range="{{ personalityOptions }}"
+        value="{{ personalityIndex }}"
+        bindchange="pickPersonality"
+      >
+        <view class="picker-value">
+          {{ personalityOptions[personalityIndex] }}
+        </view>
+      </picker>
+    </view>
+  </view>
+
+</view>

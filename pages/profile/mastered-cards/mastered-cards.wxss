@@ -1,0 +1,179 @@
+/* pages/profile/mastered-cards/mastered-cards.wxss */
+
+.mastered-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #F4F6F9 0%, #E8ECF1 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+/* 标题区 */
+.header-section {
+  padding: 60rpx 40rpx 40rpx;
+  text-align: center;
+}
+
+.page-title {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #2C3E50;
+  margin-bottom: 16rpx;
+}
+
+.page-subtitle {
+  display: block;
+  font-size: 26rpx;
+  color: #7A7A7A;
+}
+
+/* 滚动区域 */
+.cards-scroll {
+  flex: 1;
+  padding: 0 32rpx 40rpx;
+  height: 0;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 60rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  margin-top: 40rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 32rpx;
+  opacity: 0.6;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #2C3E50;
+  margin-bottom: 16rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #7A7A7A;
+  margin-bottom: 48rpx;
+}
+
+.btn-go-cards {
+  padding: 24rpx 48rpx;
+  border-radius: 48rpx;
+  background: linear-gradient(135deg, #5B7FB3 0%, #7B9ECE 100%);
+  color: #FFFFFF;
+  font-size: 28rpx;
+  border: none;
+  box-shadow: 0 8rpx 24rpx rgba(91, 127, 179, 0.3);
+}
+
+.btn-go-cards::after {
+  border: none;
+}
+
+.btn-go-cards:active {
+  opacity: 0.8;
+}
+
+/* 卡片列表 */
+.cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  padding-top: 20rpx;
+}
+
+/* 单个卡片项 */
+.mastered-card-item {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+}
+
+.mastered-card-item:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+/* 学科标签 */
+.card-category-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.card-category-tag.politics {
+  background: rgba(239, 154, 154, 0.15);
+}
+
+.card-category-tag.english {
+  background: rgba(144, 202, 249, 0.15);
+}
+
+.card-category-tag.math {
+  background: rgba(165, 214, 167, 0.15);
+}
+
+.category-icon {
+  font-size: 24rpx;
+}
+
+.category-text {
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.card-category-tag.politics .category-text {
+  color: #EF9A9A;
+}
+
+.card-category-tag.english .category-text {
+  color: #90CAF9;
+}
+
+.card-category-tag.math .category-text {
+  color: #A5D6A7;
+}
+
+/* 问题内容 */
+.card-front-content {
+  margin-bottom: 20rpx;
+}
+
+.card-text {
+  font-size: 30rpx;
+  color: #2C3E50;
+  line-height: 1.6;
+  display: block;
+}
+
+/* 掌握时间 */
+.card-mastered-time {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.time-icon {
+  font-size: 20rpx;
+  color: #66BB6A;
+  font-weight: 600;
+}
+
+.time-text {
+  font-size: 22rpx;
+  color: #66BB6A;
+}

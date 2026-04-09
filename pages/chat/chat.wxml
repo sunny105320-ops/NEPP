@@ -1,0 +1,68 @@
+<!--pages/chat/chat.wxml-->
+<view class="chat-container">
+  <!-- 顶部标题栏 -->
+  <view class="chat-header">
+    <view class="header-left" wx:if="{{sessionId}}" bindtap="onBackToList">
+      <text class="back-icon">←</text>
+    </view>
+    <text class="header-title">{{sessionTitle || '听风者'}}</text>
+    <text class="header-subtitle" bindtap="handleClear">{{sessionId ? '删除' : '清空'}}</text>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view
+    class="chat-messages"
+    scroll-y
+    scroll-into-view="{{ scrollIntoView }}"
+    scroll-with-animation
+    style="padding-bottom: {{keyboardHeight + 80}}px;"
+  >
+    <view class="message-list">
+      <block wx:for="{{ messages }}" wx:key="id">
+        <view id="msg-{{ item.id }}" class="message-item message-{{ item.role }}">
+          <!-- 消息内容 -->
+          <view class="message-content">
+            <text class="message-text">{{ item.content }}</text>
+          </view>
+        </view>
+      </block>
+
+      <!-- 加载中提示 -->
+      <view class="message-item message-ai" wx:if="{{ isLoading }}">
+        <view class="message-content loading">
+          <text class="loading-text">对方正在输入</text>
+          <text class="loading-dots">...</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部输入框 -->
+  <view class="chat-input-area" style="bottom: {{keyboardHeight}}px;">
+    <view class="input-wrapper">
+      <!-- 多行输入框 -->
+      <textarea
+        class="chat-input"
+        placeholder="说点什么吧..."
+        value="{{ inputValue }}"
+        bindinput="handleInput"
+        bindfocus="handleInputFocus"
+        bindblur="handleInputBlur"
+        bindconfirm="handleSend"
+        confirm-type="send"
+        auto-height
+        maxlength="-1"
+        adjust-position="{{ false }}"
+      />
+
+      <!-- 发送按钮 -->
+      <button
+        class="send-btn {{ inputValue ? 'active' : '' }}"
+        bindtap="handleSend"
+        disabled="{{ isLoading }}"
+      >
+        <text>{{ isLoading ? '...' : '发送' }}</text>
+      </button>
+    </view>
+  </view>
+</view>

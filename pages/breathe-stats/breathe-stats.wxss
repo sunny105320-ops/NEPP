@@ -1,0 +1,172 @@
+/* pages/breathe-stats/breathe-stats.wxss */
+/* 呼吸训练统计页样式 */
+
+.stats-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #E8F4F8 0%, #D4E9F2 100%);
+  padding: 40rpx;
+  box-sizing: border-box;
+}
+
+/* 标题区域 */
+.header-section {
+  text-align: center;
+  margin-bottom: 40rpx;
+  padding-top: 20rpx;
+}
+
+.page-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #5B7FB3;
+  margin-bottom: 12rpx;
+}
+
+.page-subtitle {
+  display: block;
+  font-size: 24rpx;
+  color: #8B9DB0;
+}
+
+/* 统计卡片 */
+.stats-cards {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 40rpx;
+}
+
+.stat-card {
+  flex: 1;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 32rpx 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 8rpx 24rpx rgba(91, 127, 179, 0.12);
+}
+
+.stat-number {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #7B9ECE;
+  margin-bottom: 12rpx;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: #8B9DB0;
+  text-align: center;
+}
+
+/* 最近记录区域 */
+.records-section {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(91, 127, 179, 0.12);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #5B7FB3;
+}
+
+.clear-btn {
+  font-size: 24rpx;
+  color: #E8A0A8;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.5;
+}
+
+.empty-text {
+  display: block;
+  font-size: 26rpx;
+  color: #8B9DB0;
+  margin-bottom: 12rpx;
+}
+
+.empty-hint {
+  display: block;
+  font-size: 22rpx;
+  color: #A8C8E8;
+}
+
+/* 记录列表 */
+.records-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.record-item {
+  background: rgba(232, 244, 248, 0.5);
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.record-mode {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #5B7FB3;
+}
+
+.record-time {
+  font-size: 22rpx;
+  color: #8B9DB0;
+}
+
+.record-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.record-date {
+  font-size: 20rpx;
+  color: #A8C8E8;
+}
+
+.record-status {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.record-status.completed {
+  background: rgba(123, 158, 206, 0.2);
+  color: #7B9ECE;
+}
+
+.record-status.incomplete {
+  background: rgba(232, 160, 168, 0.2);
+  color: #E8A0A8;
+}

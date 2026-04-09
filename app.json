@@ -1,0 +1,81 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/study/study",
+    "pages/chat-list/list",
+    "pages/chat/chat",
+    "pages/breathe/breathe",
+    "pages/breathe-config/breathe-config",
+    "pages/breathe-practice/breathe-practice",
+    "pages/breathe-stats/breathe-stats",
+    "pages/cards/cards",
+    "pages/timer/timer",
+    "pages/calendar/calendar",
+    "pages/island/island",
+    "pages/island/publish",
+    "pages/island/detail/detail",
+    "pages/island/my-posts/my-posts",
+    "pages/island/my-favorites/my-favorites",
+    "pages/island/notifications/notifications",
+    "pages/profile/profile",
+    "pages/my/profile/profile",
+    "pages/profile/settings",
+    "pages/profile/export",
+    "pages/profile/mastered-cards/mastered-cards",
+    "pages/register/index"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "心屿",
+    "navigationBarBackgroundColor": "#F4F6F9",
+    "backgroundColor": "#F4F6F9"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#FFA726",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tabbar/home.png",
+        "selectedIconPath": "images/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/study/study",
+        "text": "拾贝",
+        "iconPath": "images/tabbar/shibei.png",
+        "selectedIconPath": "images/tabbar/shibei-active.png"
+      },
+      {
+        "pagePath": "pages/chat-list/list",
+        "text": "听风者",
+        "iconPath": "images/tabbar/tingfeng.png",
+        "selectedIconPath": "images/tabbar/tingfeng-active.png"
+      },
+      {
+        "pagePath": "pages/island/island",
+        "text": "互助",
+        "iconPath": "images/tabbar/huzhu.png",
+        "selectedIconPath": "images/tabbar/huzhu-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "归港",
+        "iconPath": "images/tabbar/guigang.png",
+        "selectedIconPath": "images/tabbar/guigang-active.png"
+      }
+    ]
+  },
+  "networkTimeout": {
+    "request": 60000,
+    "connect": 10000,
+    "uploadFile": 60000,
+    "downloadFile": 60000
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

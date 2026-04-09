@@ -1,0 +1,143 @@
+<!--pages/island/island.wxml-->
+<view class="page">
+  <!-- 搜索栏 -->
+  <view class="search-container">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        type="text"
+        placeholder="搜索你关心的内容..."
+        placeholder-class="search-placeholder"
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+        confirm-type="search"
+      />
+      <text
+        wx:if="{{searchKeyword}}"
+        class="clear-icon"
+        bindtap="clearSearch"
+      >✕</text>
+    </view>
+  </view>
+
+  <scroll-view class="tab-bar" scroll-x enable-flex>
+    <view class="tab-list">
+      <view
+        class="tab-item {{activeTab === '全部' ? 'active' : ''}}"
+        bindtap="onTabChange"
+        data-tab="全部"
+      >
+        全部
+      </view>
+      <view
+        class="tab-item {{activeTab === '树洞' ? 'active' : ''}}"
+        bindtap="onTabChange"
+        data-tab="树洞"
+      >
+        树洞
+      </view>
+      <view
+        class="tab-item {{activeTab === '求助' ? 'active' : ''}}"
+        bindtap="onTabChange"
+        data-tab="求助"
+      >
+        求助
+      </view>
+      <view
+        class="tab-item {{activeTab === '上岸' ? 'active' : ''}}"
+        bindtap="onTabChange"
+        data-tab="上岸"
+      >
+        上岸故事
+      </view>
+    </view>
+  </scroll-view>
+
+  <scroll-view class="post-list" scroll-y enhanced show-scrollbar="{{false}}" bindscrolltolower="onReachBottom">
+    <view class="post-list-inner">
+      <view wx:if="{{filteredPosts.length === 0}}" class="empty-state">
+        <text class="empty-icon">🏝️</text>
+        <text class="empty-text">{{searchKeyword ? '没有找到相关的岛屿内容，换个关键词试试吧~' : '暂无帖子，来发布第一条吧~'}}</text>
+      </view>
+
+      <view
+        wx:for="{{filteredPosts}}"
+        wx:key="id"
+        class="post-card {{item.isFolded && !item.expanded ? 'folded' : ''}}"
+        bindtap="onPostTap"
+        data-id="{{item._id}}"
+      >
+        <view wx:if="{{item.isFolded && !item.expanded}}" class="folded-content">
+          <text class="folded-hint">这是一篇上岸/高分分享，如果你当前容易焦虑，建议跳过。点击展开</text>
+        </view>
+
+        <view wx:else class="post-content">
+          <!-- 作者信息区域 -->
+          <view class="author-section">
+            <image
+              class="author-avatar"
+              src="{{item.authorAvatar || '/images/icons/avatar.png'}}"
+              mode="aspectFill"
+            />
+            <text class="author-nickname">{{item.authorNickname || item.nickName || '心屿岛民'}}</text>
+          </view>
+
+          <view class="post-header">
+            <view class="category-tag {{item.categoryClass}}">
+              {{item.category}}
+            </view>
+            <text class="post-time">{{item.createdAt}}</text>
+          </view>
+
+          <view class="post-text">
+            {{item.content}}
+          </view>
+
+          <!-- 图片缩略图网格（最多显示4张） -->
+          <view wx:if="{{item.images && item.images.length > 0}}" class="post-images">
+            <view class="image-grid-{{item.images.length}}">
+              <image
+                wx:for="{{item.images}}"
+                wx:for-item="imageUrl"
+                wx:for-index="imgIndex"
+                wx:key="imgIndex"
+                class="post-image"
+                src="{{imageUrl}}"
+                mode="aspectFill"
+                bindtap="onPreviewImage"
+                data-urls="{{item.images}}"
+                data-current="{{imageUrl}}"
+              />
+            </view>
+          </view>
+
+          <view class="post-footer">
+            <!-- 右侧统计按钮 -->
+            <view class="footer-right">
+              <view class="fav-btn {{item.isFavorited ? 'faved-active' : ''}}" catchtap="onToggleFavorite" data-id="{{item._id}}">
+                <text class="fav-icon">{{item.isFavorited ? '⭐' : '☆'}}</text>
+                <text class="fav-count">{{item.favCount || 0}}</text>
+              </view>
+              <view class="reply-count-hint" bindtap="onPostTap" data-id="{{item._id}}">
+                <text class="reply-icon">💬</text>
+                <text class="reply-count">{{item.repliesCount || 0}}</text>
+              </view>
+              <view class="hug-btn {{item.isHugged ? 'hugged-active' : ''}}" catchtap="onHug" data-id="{{item._id}}">
+                <text class="hug-icon">{{item.isHugged ? '❤' : '🤍'}}</text>
+                <text class="hug-count">{{item.hugsCount || 0}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-spacer"></view>
+  </scroll-view>
+
+  <view class="fab-btn" bindtap="onPublish">
+    <text class="fab-icon">+</text>
+  </view>
+</view>

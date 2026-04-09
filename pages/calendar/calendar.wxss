@@ -1,0 +1,463 @@
+/* pages/calendar/calendar.wxss */
+
+/* 页面容器 - 温柔的背景 */
+.container {
+  background: linear-gradient(180deg, #FFF9F0 0%, #FFF4E6 50%, #FFEFD5 100%);
+  padding: 40rpx 30rpx;
+  box-sizing: border-box;
+}
+
+/* 顶部标题 */
+.header {
+  margin-bottom: 30rpx;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #6D4C41;
+  letter-spacing: 2rpx;
+}
+
+/* 月度日历组件 */
+.calendar-widget {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 8rpx 32rpx rgba(93, 64, 55, 0.08);
+  border: 2rpx solid #FFE0B2;
+  transition: all 0.3s ease-in-out;
+}
+
+/* 顶部控制栏 */
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+  padding: 0 10rpx;
+}
+
+.month-btn {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: rgba(255, 224, 178, 0.5);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #8D6E63;
+  padding: 0;
+}
+
+.month-btn::after {
+  border: none;
+}
+
+.month-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #6D4C41;
+}
+
+.today-btn {
+  width: 140rpx;
+  height: 50rpx;
+  margin: 0 auto 20rpx;
+  background: rgba(255, 224, 178, 0.6);
+  border-radius: 25rpx;
+  border: none;
+  font-size: 22rpx;
+  color: #8D6E63;
+  padding: 0;
+}
+
+.today-btn::after {
+  border: none;
+}
+
+/* 星期表头 */
+.weekdays-row {
+  display: flex;
+  margin-bottom: 15rpx;
+}
+
+.weekday {
+  flex: 1;
+  text-align: center;
+  font-size: 22rpx;
+  color: #A1887F;
+  font-weight: 500;
+}
+
+/* 日期网格 */
+.days-grid {
+  display: flex;
+  flex-wrap: wrap;
+  transition: all 0.3s ease-in-out;
+}
+
+.day-cell {
+  width: 14.28%;
+  height: 80rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.day-number {
+  font-size: 26rpx;
+  color: #5D4037;
+}
+
+.today-dot {
+  width: 8rpx;
+  height: 8rpx;
+  background: #FF9800;
+  border-radius: 50%;
+  margin-top: 4rpx;
+}
+
+/* 选中状态 */
+.day-cell.selected {
+  background: #FFE0B2;
+  border-radius: 50%;
+}
+
+.day-cell.selected .day-number {
+  color: #E65100;
+  font-weight: 600;
+}
+
+/* 今天 */
+.day-cell.today {
+  background: rgba(255, 224, 178, 0.4);
+  border-radius: 50%;
+}
+
+/* 非本月日期 */
+.day-cell.other-month {
+  opacity: 0.3;
+}
+
+/* 统计卡片 */
+.stats-card {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF8E1 100%);
+  border-radius: 24rpx;
+  padding: 50rpx 40rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 8rpx 32rpx rgba(93, 64, 55, 0.08);
+  border: 2rpx solid #FFE0B2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stats-main {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 10rpx;
+}
+
+.stats-value {
+  font-size: 96rpx;
+  font-weight: 200;
+  color: #E65100;
+  line-height: 1;
+}
+
+.stats-unit {
+  font-size: 28rpx;
+  color: #FF9800;
+  margin-left: 10rpx;
+}
+
+.stats-sub {
+  margin-top: 10rpx;
+}
+
+.stats-label {
+  font-size: 24rpx;
+  color: #A1887F;
+  letter-spacing: 1rpx;
+}
+
+/* AI 研友来信卡片 */
+.ai-card {
+  background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+  border-radius: 24rpx;
+  padding: 35rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 8rpx 32rpx rgba(33, 150, 243, 0.1);
+  border: 2rpx solid #90CAF9;
+}
+
+.ai-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.ai-avatar {
+  font-size: 36rpx;
+  margin-right: 12rpx;
+}
+
+.ai-title {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #1565C0;
+  letter-spacing: 2rpx;
+}
+
+.ai-content {
+  padding-left: 48rpx;
+}
+
+.ai-message {
+  font-size: 28rpx;
+  color: #0D47A1;
+  line-height: 1.6;
+}
+
+/* 随笔记板块 */
+.note-section {
+  background: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 100%);
+  border-radius: 24rpx;
+  padding: 35rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 8rpx 32rpx rgba(255, 193, 7, 0.15);
+  border: 2rpx solid #FFD54F;
+}
+
+.note-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.note-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #F57C00;
+  letter-spacing: 2rpx;
+}
+
+.note-date {
+  font-size: 22rpx;
+  color: #FF9800;
+  opacity: 0.7;
+}
+
+.note-content {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  border: 1rpx solid #FFE082;
+}
+
+.note-textarea {
+  width: 100%;
+  min-height: 160rpx;
+  font-size: 26rpx;
+  color: #5D4037;
+  line-height: 1.8;
+}
+
+.note-placeholder {
+  color: #A1887F;
+}
+
+.note-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid rgba(255, 193, 7, 0.2);
+}
+
+.note-count {
+  font-size: 20rpx;
+  color: #CCCCCC;
+  opacity: 0.8;
+  transition: opacity 0.3s ease-in-out;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.8;
+  }
+}
+
+.note-save-btn {
+  min-width: 120rpx;
+  height: 56rpx;
+  background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+  border-radius: 28rpx;
+  color: #FFFFFF;
+  font-size: 24rpx;
+  border: none;
+  padding: 0 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(245, 124, 0, 0.3);
+}
+
+.note-save-btn::after {
+  border: none;
+}
+
+.note-save-btn:active {
+  opacity: 0.8;
+}
+
+.note-save-btn[disabled] {
+  opacity: 0.6;
+}
+
+/* 记录列表区域 */
+.records-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.records-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+  padding: 0 10rpx;
+}
+
+.records-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #6D4C41;
+}
+
+.records-count {
+  font-size: 22rpx;
+  color: #A1887F;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+/* 记录列表 */
+.records-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.record-item {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 16rpx;
+  padding: 25rpx 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1rpx solid #FFE0B2;
+  transition: all 0.2s ease;
+}
+
+.record-item:active {
+  background: rgba(255, 255, 255, 1);
+  transform: scale(0.98);
+}
+
+.record-time {
+  display: flex;
+  align-items: center;
+}
+
+.time-text {
+  font-size: 26rpx;
+  color: #8D6E63;
+  font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+}
+
+.record-duration {
+  display: flex;
+  align-items: center;
+}
+
+.duration-text {
+  font-size: 26rpx;
+  color: #E65100;
+  font-weight: 500;
+}
+
+/* 空状态 */
+.records-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.6;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #8D6E63;
+  margin-bottom: 10rpx;
+}
+
+.empty-hint {
+  font-size: 22rpx;
+  color: #A1887F;
+  opacity: 0.7;
+}
+
+/* 底部提示 */
+.footer {
+  margin-top: 40rpx;
+  padding: 20rpx 0;
+  text-align: center;
+}
+
+.footer-text {
+  font-size: 22rpx;
+  color: #A1887F;
+  opacity: 0.6;
+  letter-spacing: 1rpx;
+}
+
+/* 视图切换按钮 */
+.view-toggle-btn {
+  display: flex;
+  justify-content: center;
+  padding: 12rpx 0 8rpx;
+}
+
+.toggle-text {
+  font-size: 20rpx;
+  color: #A1887F;
+  opacity: 0.6;
+  letter-spacing: 1rpx;
+  transition: all 0.2s ease;
+}
+
+.view-toggle-btn:active .toggle-text {
+  opacity: 1;
+}
