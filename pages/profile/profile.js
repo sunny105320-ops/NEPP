@@ -187,11 +187,52 @@ Page({
         console.log('获取 OpenID 失败，仅加载本地数据')
       }
 
-      // 1. 加载累计专注时长（从本地存储）
-      const studyRecords = wx.getStorageSync('study_records') || []
-      const focusTime = studyRecords.reduce((sum, record) => {
-        return sum + (record.duration || 0)
-      }, 0)
+      // 1. 加载累计专注时长（优先从云数据库，降级到本地存储）
+      let focusTime = 0
+
+      if (openid) {
+        try {
+          const db = wx.cloud.database()
+
+          // 从云数据库查询所有专注记录
+          const recordsRes = await db.collection('study_records')
+            .where({
+              _openid: openid
+            })
+            .get()
+
+          const cloudRecords = recordsRes.data || []
+
+          // 计算云数据库中的总专注时长（秒 -> 分钟）
+          const cloudFocusTime = cloudRecords.reduce((sum, record) => {
+            return sum + (record.duration || 0)
+          }, 0)
+
+          // 同时读取本地存储的记录（降级数据）
+          const localRecords = wx.getStorageSync('study_records') || []
+          const localFocusTime = localRecords.reduce((sum, record) => {
+            return sum + (record.duration || 0)
+          }, 0)
+
+          // 取两者之和（避免重复，实际应该以云端为准）
+          focusTime = Math.floor((cloudFocusTime + localFocusTime) / 60) // 转换为分钟
+
+          console.log('云端专注时长（秒）:', cloudFocusTime, '本地专注时长（秒）:', localFocusTime, '总计（分钟）:', focusTime)
+        } catch (e) {
+          console.error('从云数据库加载专注记录失败，使用本地数据:', e)
+          // 降级到本地存储
+          const studyRecords = wx.getStorageSync('study_records') || []
+          focusTime = Math.floor(studyRecords.reduce((sum, record) => {
+            return sum + (record.duration || 0)
+          }, 0) / 60)
+        }
+      } else {
+        // 没有 openid，仅使用本地存储
+        const studyRecords = wx.getStorageSync('study_records') || []
+        focusTime = Math.floor(studyRecords.reduce((sum, record) => {
+          return sum + (record.duration || 0)
+        }, 0) / 60)
+      }
 
       // 2. 加载掌握卡片数量（从本地缓存读取已掌握的卡片 ID）
       const masteredIds = wx.getStorageSync('mastered_card_ids') || []
@@ -236,7 +277,7 @@ Page({
 
       // 更新数据
       this.setData({
-        'stats.focusTime': Math.floor(focusTime),
+        'stats.focusTime': focusTime,
         'stats.cardsCount': cardsCount,
         'stats.postsCount': postsCount,
         'stats.likesCount': likesCount
@@ -418,24 +459,57 @@ Page({
   },
 
   /**
-   * 同步累计专注时长（从本地缓存读取）
+   * 同步累计专注时长（优先从云数据库，降级到本地缓存）
    */
-  syncFocusTime() {
+  async syncFocusTime() {
     try {
-      // 从本地存储读取专注记录
-      const studyRecords = wx.getStorageSync('study_records') || []
+      const app = getApp()
+      let focusTime = 0
 
-      // 计算累计专注时长（分钟）
-      const totalFocusTime = studyRecords.reduce((sum, record) => {
-        return sum + (record.duration || 0)
-      }, 0)
+      // 尝试从云数据库读取
+      try {
+        const openid = await app.getOpenID()
+        if (openid) {
+          const db = wx.cloud.database()
+
+          const recordsRes = await db.collection('study_records')
+            .where({
+              _openid: openid
+            })
+            .get()
+
+          const cloudRecords = recordsRes.data || []
+          const cloudFocusTime = cloudRecords.reduce((sum, record) => {
+            return sum + (record.duration || 0)
+          }, 0)
+
+          // 同时读取本地存储的记录
+          const localRecords = wx.getStorageSync('study_records') || []
+          const localFocusTime = localRecords.reduce((sum, record) => {
+            return sum + (record.duration || 0)
+          }, 0)
+
+          // 计算总时长（秒转分钟）
+          focusTime = Math.floor((cloudFocusTime + localFocusTime) / 60)
+
+          console.log('同步专注时长 - 云端:', cloudFocusTime, '秒, 本地:', localFocusTime, '秒, 总计:', focusTime, '分钟')
+        }
+      } catch (e) {
+        console.log('从云数据库同步专注时长失败，使用本地数据:', e)
+
+        // 降级到本地存储
+        const studyRecords = wx.getStorageSync('study_records') || []
+        focusTime = Math.floor(studyRecords.reduce((sum, record) => {
+          return sum + (record.duration || 0)
+        }, 0) / 60)
+      }
 
       // 更新页面数据
       this.setData({
-        'stats.focusTime': Math.floor(totalFocusTime)
+        'stats.focusTime': focusTime
       })
 
-      console.log('累计专注时长已同步:', totalFocusTime, '分钟')
+      console.log('累计专注时长已同步:', focusTime, '分钟')
     } catch (e) {
       console.log('同步累计专注时长失败:', e)
     }

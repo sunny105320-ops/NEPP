@@ -67,7 +67,12 @@ Page({
     // 等待获取 OpenID 后再加载数据
     try {
       await getApp().getOpenID()
-      this.loadProjects()
+      await this.loadProjects()  // 等待项目加载完成
+
+      // 检查 currentProject 是否已设置
+      console.log('onLoad - 当前项目 ID:', this.data.currentProject._id)
+
+      // 加载今日统计
       this.loadTodayStats()
     } catch (err) {
       console.error('获取 OpenID 失败:', err)
@@ -81,6 +86,15 @@ Page({
     // 等待获取 OpenID 后再刷新今日统计
     try {
       await getApp().getOpenID()
+
+      // 如果 currentProject 还没有加载，先加载项目列表
+      if (!this.data.currentProject._id) {
+        console.log('onShow - 项目未加载，开始加载项目列表')
+        await this.loadProjects()
+        console.log('onShow - 项目加载完成，当前项目 ID:', this.data.currentProject._id)
+      }
+
+      // 加载今日统计
       this.loadTodayStats()
     } catch (err) {
       console.error('获取 OpenID 失败:', err)
@@ -138,13 +152,18 @@ Page({
       // 设置当前项目（第一个项目）
       const currentProject = projectList[0]
 
-      this.setData({
-        projectList,
-        currentProject
+      // 使用 Promise 包装 setData，确保完成后再继续
+      await new Promise(resolve => {
+        this.setData({
+          projectList,
+          currentProject
+        }, resolve)
       })
 
       // 根据项目模式初始化时间显示
       this.initTimeDisplay()
+
+      console.log('✅ 项目加载完成，当前项目:', currentProject.name, 'ID:', currentProject._id)
     } catch (err) {
       console.error('加载项目失败:', err)
       // 使用本地默认项目
@@ -178,12 +197,17 @@ Page({
         ...defaultProject
       }
 
-      this.setData({
-        projectList: [newProject],
-        currentProject: newProject
+      // 使用 Promise 包装 setData
+      await new Promise(resolve => {
+        this.setData({
+          projectList: [newProject],
+          currentProject: newProject
+        }, resolve)
       })
 
       this.initTimeDisplay()
+
+      console.log('✅ 默认项目创建完成，ID:', newProject._id)
     } catch (err) {
       console.error('创建默认项目失败:', err)
     }
@@ -221,12 +245,27 @@ Page({
     const openid = app.globalData.openid
     const { currentProject } = this.data
 
-    if (!openid || !currentProject._id) {
+    if (!openid) {
+      console.log('OpenID 未获取，无法加载今日统计')
+      return
+    }
+
+    if (!currentProject._id) {
+      console.log('当前项目未设置，无法加载今日统计')
+      this.setData({ todayCount: 0 })
       return
     }
 
     try {
-      const today = this.getTodayDate()
+      // 使用与 saveRecord 相同的日期格式
+      const today = new Date().toISOString().split('T')[0]
+
+      console.log('查询今日专注统计:', {
+        openid: openid.substring(0, 8) + '...',
+        projectId: currentProject._id,
+        date: today
+      })
+
       const res = await this.db.collection('study_records')
         .where({
           _openid: openid,
@@ -235,11 +274,14 @@ Page({
         })
         .count()
 
+      console.log('今日专注次数查询结果:', res.total)
+
       this.setData({
         todayCount: res.total || 0
       })
     } catch (err) {
       console.error('加载今日统计失败:', err)
+      this.setData({ todayCount: 0 })
     }
   },
 
@@ -335,7 +377,7 @@ Page({
   async onFinish() {
     this.clearTimer()
 
-    const { totalSeconds, startTime, currentProject } = this.data
+    const { totalSeconds, startTime, currentProject, todayCount } = this.data
     const minutes = Math.floor(totalSeconds / 60)
 
     // 如果时间太短，提示用户
@@ -353,13 +395,20 @@ Page({
     // 保存记录到云数据库
     await this.saveRecord(startTime, totalSeconds)
 
-    // 加载最新的今日统计
-    await this.loadTodayStats()
+    // 直接更新今日计数（比重新查询更可靠）
+    this.setData({
+      todayCount: todayCount + 1
+    })
+
+    // 异步刷新今日统计（可能有延迟）
+    setTimeout(async () => {
+      await this.loadTodayStats()
+    }, 500)
 
     // 显示完成提示
     wx.showModal({
       title: '🌟 专注完成',
-      content: `真棒！又积累了 ${minutes} 分钟的专注时光\n\n该项目今日专注总次数：${this.data.todayCount} 次`,
+      content: `真棒！又积累了 ${minutes} 分钟的专注时光\n\n该项目今日专注总次数：${todayCount + 1} 次`,
       showCancel: false,
       confirmText: '继续加油',
       success: () => {
@@ -375,7 +424,7 @@ Page({
   async onCountdownFinish() {
     this.clearTimer()
 
-    const { initialSeconds, currentProject } = this.data
+    const { initialSeconds, currentProject, todayCount } = this.data
     const minutes = Math.floor(initialSeconds / 60)
     const startTime = Date.now() - initialSeconds * 1000
 
@@ -387,13 +436,20 @@ Page({
     // 保存记录到云数据库
     await this.saveRecord(startTime, initialSeconds)
 
-    // 加载最新的今日统计
-    await this.loadTodayStats()
+    // 直接更新今日计数（比重新查询更可靠）
+    this.setData({
+      todayCount: todayCount + 1
+    })
+
+    // 异步刷新今日统计（可能有延迟）
+    setTimeout(async () => {
+      await this.loadTodayStats()
+    }, 500)
 
     // 显示完成提示
     wx.showModal({
       title: '🍅 番茄钟完成',
-      content: `专注 ${minutes} 分钟结束！休息一下吧~\n\n该项目今日专注总次数：${this.data.todayCount} 次`,
+      content: `专注 ${minutes} 分钟结束！休息一下吧~\n\n该项目今日专注总次数：${todayCount + 1} 次`,
       showCancel: false,
       confirmText: '继续加油',
       success: () => {
@@ -725,9 +781,24 @@ Page({
    * 自定义时长输入
    */
   onCustomTimeInput(e) {
-    let value = parseInt(e.detail.value) || 25
-    // 限制范围 1-120 分钟
-    value = Math.max(1, Math.min(120, value))
+    const inputValue = e.detail.value.trim()
+
+    // 如果输入为空，暂时设为 0（不做限制，允许用户继续输入）
+    if (inputValue === '') {
+      this.setData({
+        'projectForm.countdownMinutes': 0
+      })
+      return
+    }
+
+    // 解析数字并限制范围 1-120 分钟
+    let value = parseInt(inputValue)
+    if (isNaN(value)) {
+      value = 25  // 无效输入时使用默认值
+    } else {
+      value = Math.max(1, Math.min(120, value))
+    }
+
     this.setData({
       'projectForm.countdownMinutes': value
     })
@@ -747,6 +818,11 @@ Page({
       return
     }
 
+    // 处理倒计时时长：如果为 0 或无效，使用默认值 25
+    const countdownMinutes = projectForm.mode === 'countdown'
+      ? (projectForm.countdownMinutes > 0 ? projectForm.countdownMinutes : 25)
+      : 25
+
     wx.showLoading({
       title: isEditMode ? '保存中...' : '创建中...',
       mask: true
@@ -759,7 +835,7 @@ Page({
           data: {
             name: projectForm.name.trim(),
             mode: projectForm.mode,
-            countdownMinutes: projectForm.mode === 'countdown' ? projectForm.countdownMinutes : 25
+            countdownMinutes: countdownMinutes
           }
         })
 
@@ -770,7 +846,7 @@ Page({
               ...p,
               name: projectForm.name.trim(),
               mode: projectForm.mode,
-              countdownMinutes: projectForm.mode === 'countdown' ? projectForm.countdownMinutes : 25
+              countdownMinutes: countdownMinutes
             }
           }
           return p
@@ -800,7 +876,7 @@ Page({
           data: {
             name: projectForm.name.trim(),
             mode: projectForm.mode,
-            countdownMinutes: projectForm.mode === 'countdown' ? projectForm.countdownMinutes : 25,
+            countdownMinutes: countdownMinutes,
             createdAt: new Date(),
             lastUsedAt: new Date()
           }
@@ -810,7 +886,7 @@ Page({
           _id: res._id,
           name: projectForm.name.trim(),
           mode: projectForm.mode,
-          countdownMinutes: projectForm.mode === 'countdown' ? projectForm.countdownMinutes : 25,
+          countdownMinutes: countdownMinutes,
           createdAt: new Date(),
           lastUsedAt: new Date()
         }

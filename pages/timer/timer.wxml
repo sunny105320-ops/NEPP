@@ -115,17 +115,15 @@
           <view class="project-item-actions">
             <view
               class="action-btn edit-btn"
-              bindtap="onEditProject"
+              catchtap="onEditProject"
               data-id="{{item._id}}"
-              catchtap="onStopPropagation"
             >
               <text>✏️</text>
             </view>
             <view
               class="action-btn delete-btn"
-              bindtap="onDeleteProject"
+              catchtap="onDeleteProject"
               data-id="{{item._id}}"
-              catchtap="onStopPropagation"
             >
               <text>🗑️</text>
             </view>
